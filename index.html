@@ -300,6 +300,268 @@
         print-color-adjust: exact;
       }
     }
+
+    /* Tabs Navigation */
+    .view-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid #1a237e;
+      background: #ffffff;
+      color: #1a237e;
+      font-size: 13.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #1a237e;
+      color: #ffffff;
+    }
+    .hidden { display: none !important; }
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+      gap: 16px;
+    }
+    .rank-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .rank-card-header {
+      background: #1a237e;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rank-card-header .badge-top {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+    table.rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.rank-table th {
+      background: #eef2ff;
+      color: #1a237e;
+      padding: 7px 6px;
+      border-bottom: 1px solid #cbd5e1;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    table.rank-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    table.rank-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    .rank-medal-1 { background: #fef9c3 !important; font-weight: bold; }
+    .rank-section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1a237e;
+      margin: 18px 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #1a237e;
+    }
+    @media print {
+      .view-tabs { display: none !important; }
+      .rank-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    }
+
+
+    /* Clickable ranking rows & highlight */
+    table.rank-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    table.rank-table tbody tr:hover td {
+      background-color: #dbeafe !important;
+    }
+    .rank-link-hint {
+      font-size: 11px;
+      color: #64748b;
+      padding: 4px 10px 6px 10px;
+      background: #f8fafc;
+      border-top: 1px dashed #cbd5e1;
+      text-align: right;
+    }
+    tr.highlight-row td {
+      background-color: #fef08a !important;
+      transition: background-color 0.4s ease;
+    }
+    .btn-link-rekap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #eef2ff;
+      color: #1a237e;
+      border: 1px solid #c7d2fe;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-link-rekap:hover {
+      background: #1a237e;
+      color: #ffffff;
+    }
+    @media print {
+      .rank-link-hint, .btn-link-rekap { display: none !important; }
+    }
+
+
+    /* Toolbar Pengaturan Ranking */
+    .rank-controls {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .rc-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rc-group label {
+      font-size: 11.5px;
+      font-weight: bold;
+      color: #334155;
+    }
+    .rc-group select,
+    .rc-group input {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+
+    /* Mode Edit Nilai */
+    .edit-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+    }
+    .btn-edit {
+      background: #ffffff;
+      color: #1a237e;
+      border: 1.5px solid #1a237e;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-edit.active {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+    .btn-reset {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: #fee2e2; }
+    .btn-export {
+      background: #166534;
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-export:hover { background: #14532d; }
+    .edit-status {
+      font-size: 12px;
+      color: #1e3a8a;
+      margin-left: auto;
+    }
+    input.score-input {
+      width: 58px;
+      padding: 3px 4px;
+      border: 1.5px solid #3b82f6;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      background: #fffbeb;
+      color: #0f172a;
+    }
+    input.comment-input {
+      width: 100%;
+      min-width: 130px;
+      padding: 3px 5px;
+      border: 1px solid #3b82f6;
+      border-radius: 4px;
+      font-size: 11px;
+      background: #fffbeb;
+    }
+    @media print {
+      .rank-controls, .edit-toolbar { display: none !important; }
+    }
+
+
+    input.text-input-edit {
+      width: 100%;
+      min-width: 120px;
+      padding: 3px 5px;
+      border: 1.5px solid #3b82f6;
+      border-radius: 4px;
+      font-size: 11.5px;
+      background: #fffbeb;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    input.text-input-edit.sm {
+      min-width: 44px;
+      width: 48px;
+      text-align: center;
+      font-weight: bold;
+    }
+    input.text-input-edit.md {
+      min-width: 90px;
+    }
+
   </style>
 </head>
 <body>
@@ -317,6 +579,63 @@
       </div>
     </div>
 
+    <!-- View Tabs -->
+    <div class="view-tabs">
+      <button type="button" class="tab-btn active" id="tabBtnRanking" onclick="switchView('ranking')">🏆 Hasil Ranking Ujian (Top 10 / 5 / 1)</button>
+      <button type="button" class="tab-btn" id="tabBtnRekap" onclick="switchView('rekap')">📋 Rekapitulasi Lengkap (Semua Murid)</button>
+    </div>
+
+    <div id="rankingView">
+      <div class="report-table-card">
+        <div class="table-caption">
+          <span>Hasil Ranking Ujian Semester 2 (2026) — Interaktif</span>
+          <span style="font-size:12px; font-weight:normal; color:#64748b;">Klik nama murid untuk melihat &amp; mengedit detail di Rekapitulasi</span>
+        </div>
+        <div class="rank-controls">
+          <div class="rc-group">
+            <label for="rankSortSelect">Urutan Nilai</label>
+            <select id="rankSortSelect" onchange="renderRankings()">
+              <option value="desc">Tertinggi &rarr; Terendah</option>
+              <option value="asc">Terendah &rarr; Tertinggi</option>
+              <option value="name">Nama (A &rarr; Z)</option>
+            </select>
+          </div>
+          <div class="rc-group">
+            <label for="rankTopSelect">Jumlah Ditampilkan</label>
+            <select id="rankTopSelect" onchange="renderRankings()">
+              <option value="default">Sesuai Ketentuan (10 / 5 / 1)</option>
+              <option value="all">Tampilkan Semua Peserta</option>
+              <option value="1">Juara 1 Saja</option>
+              <option value="3">Top 3</option>
+              <option value="5">Top 5</option>
+              <option value="10">Top 10</option>
+              <option value="20">Top 20</option>
+            </select>
+          </div>
+          <div class="rc-group">
+            <label for="rankCabSelect">Filter Cabang</label>
+            <select id="rankCabSelect" onchange="renderRankings()">
+              <option value="ALL">Semua Cabang</option>
+              <option value="P">Cabang P (Kartini)</option>
+              <option value="K">Cabang K (Kelapa Gading)</option>
+              <option value="B">Cabang B (Bona)</option>
+              <option value="S">Cabang S (BSD)</option>
+              <option value="G">Cabang G (Greenlake City)</option>
+            </select>
+          </div>
+          <div class="rc-group">
+            <label for="rankSearchBox">Cari di Ranking</label>
+            <input type="text" id="rankSearchBox" placeholder="Nama / tingkat / instrumen..." oninput="renderRankings()" />
+          </div>
+        </div>
+        <div class="rank-section-title">1. Ranking Piano</div>
+        <div class="rank-grid" id="pianoRankGrid"></div>
+        <div class="rank-section-title" style="margin-top:24px;">2. Ranking Minor Instrument (Biola, Cello, Gitar, Vokal)</div>
+        <div class="rank-grid" id="mininRankGrid"></div>
+      </div>
+    </div>
+
+    <div id="rekapView" class="hidden">
     <!-- Filter Cabang & Pencarian -->
     <div class="filter-bar">
       <div class="cabang-pills" id="cabangPills"></div>
@@ -355,6 +674,14 @@
       </div>
     </div>
 
+    <!-- Toolbar Edit Nilai -->
+    <div class="edit-toolbar">
+      <button type="button" class="btn-edit" id="btnToggleEdit" onclick="toggleEditMode()">✏️ Aktifkan Mode Edit Data & Nilai</button>
+      <button type="button" class="btn-export" onclick="exportCSV()">📥 Download CSV</button>
+      <button type="button" class="btn-reset" onclick="resetEdits()">↺ Reset ke Data Awal</button>
+      <span class="edit-status" id="editStatus">Perubahan disimpan otomatis di browser ini.</span>
+    </div>
+
     <!-- Tabel Laporan Akhir -->
     <div class="report-table-card">
       <div class="table-caption">
@@ -387,10 +714,11 @@
         </table>
       </div>
     </div>
+    </div>
   </div>
 
   <script>
-    const DATA_LAPORAN = [{"idx": 1, "kategori": "Min In", "no": "1", "nama": "Kristan Rayanta Ginting", "cabang": "S", "instrumen": "GITAR", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 87.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 80.0, "nilaiAkhir": 84.34, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 2, "kategori": "Min In", "no": "2", "nama": "Nadya Anuraga Laksmini", "cabang": "B", "instrumen": "GITAR", "tingkat": "GR. I", "tanggaNada": 76.5, "etude1": 75.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 79.0, "lagu2": 76.5, "nilaiAkhir": 76.75, "persentase": "76.8%", "predikat": "B", "komentar": ""}, {"idx": 3, "kategori": "Min In", "no": "3", "nama": "Jesselyn Florencia Prawira", "cabang": "P", "instrumen": "GITAR", "tingkat": "MI 022", "tanggaNada": 79.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 87.5, "nilaiAkhir": 85.16, "persentase": "85.2%", "predikat": "B+", "komentar": ""}, {"idx": 4, "kategori": "Min In", "no": "4", "nama": "Gili Shallom Acikalare Lemmuela", "cabang": "B", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 87.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 91.5, "lagu2": 89.0, "nilaiAkhir": 89.33, "persentase": "89.3%", "predikat": "A-", "komentar": ""}, {"idx": 5, "kategori": "Min In", "no": "5", "nama": "Jose Federick Amadeo Lingga", "cabang": "S", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 87.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 90.0, "lagu2": 87.5, "nilaiAkhir": 88.34, "persentase": "88.3%", "predikat": "A-", "komentar": ""}, {"idx": 6, "kategori": "Min In", "no": "6", "nama": "Serena Lim", "cabang": "P", "instrumen": "BIOLA", "tingkat": "GR. II", "tanggaNada": 87.67, "etude1": 86.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 87.67, "lagu2": 87.5, "nilaiAkhir": 86.75, "persentase": "86.8%", "predikat": "A-", "komentar": ""}, {"idx": 7, "kategori": "Min In", "no": "7", "nama": "Arvani Maldiva Arki", "cabang": "B", "instrumen": "BIOLA", "tingkat": "MI 012", "tanggaNada": 76.33, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 8, "kategori": "Min In", "no": "8", "nama": "Fabian Raphael Lingga", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 87.5, "etude2": 85.0, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 90.0, "nilaiAkhir": 84.34, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 9, "kategori": "Min In", "no": "9", "nama": "Artia Rea Hutabarat", "cabang": "S", "instrumen": "BIOLA", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 83.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 87.67, "nilaiAkhir": 84.0, "persentase": "84%", "predikat": "B+", "komentar": ""}, {"idx": 10, "kategori": "Min In", "no": "10", "nama": "Joshua Emmanuel Darmagiri", "cabang": "K", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 76.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 78.33, "lagu2": 79.33, "nilaiAkhir": 77.89, "persentase": "77.9%", "predikat": "B", "komentar": ""}, {"idx": 11, "kategori": "Min In", "no": "11", "nama": "Christoford Haydn Nugroho", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 87.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.0, "lagu2": 88.33, "nilaiAkhir": 85.94, "persentase": "85.9%", "predikat": "B+", "komentar": ""}, {"idx": 12, "kategori": "Min In", "no": "12", "nama": "Keera Valerie Prasetyo", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 012", "tanggaNada": "", "etude1": 79.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.89, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 13, "kategori": "Min In", "no": "13", "nama": "Peter", "cabang": "G", "instrumen": "VOKAL", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 83.33, "etude2": 80.0, "polifon": 80.0, "sonatine": "", "lagu1": 86.67, "lagu2": 90.0, "nilaiAkhir": 85.44, "persentase": "85.4%", "predikat": "B+", "komentar": ""}, {"idx": 14, "kategori": "Min In", "no": "14", "nama": "Michelle Angelina", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 80.0, "etude1": 85.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 84.33, "lagu2": 83.33, "nilaiAkhir": 83.17, "persentase": "83.2%", "predikat": "B+", "komentar": ""}, {"idx": 15, "kategori": "Min In", "no": "15", "nama": "Kelly Christina", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 81.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 82.83, "persentase": "82.8%", "predikat": "B+", "komentar": ""}, {"idx": 16, "kategori": "Min In", "no": "16", "nama": "Mikhaila Sugiarto Iskandar", "cabang": "P", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 88.33, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 92.67, "lagu2": 93.33, "nilaiAkhir": 91.44, "persentase": "91.4%", "predikat": "A", "komentar": ""}, {"idx": 17, "kategori": "Min In", "no": "17", "nama": "Refan Chandra Susanto", "cabang": "K", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 84.0, "etude1": 85.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 83.92, "persentase": "83.9%", "predikat": "B+", "komentar": ""}, {"idx": 18, "kategori": "Min In", "no": "18", "nama": "Rener Louis", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 85.67, "etude1": 82.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 84.0, "lagu2": 83.33, "nilaiAkhir": 84.08, "persentase": "84.1%", "predikat": "B+", "komentar": ""}, {"idx": 19, "kategori": "Min In", "no": "19", "nama": "Jonathan Kenzie Lo", "cabang": "S", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 83.33, "etude1": 81.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.67, "lagu2": 85.0, "nilaiAkhir": 84.17, "persentase": "84.2%", "predikat": "B+", "komentar": ""}, {"idx": 20, "kategori": "Min In", "no": "20", "nama": "Sophie Suhardiman", "cabang": "G", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 80.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 21, "kategori": "Min In", "no": "21", "nama": "David Lai", "cabang": "K", "instrumen": "BIOLA", "tingkat": "GR. II", "tanggaNada": 76.33, "etude1": 75.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 78.33, "lagu2": 78.0, "nilaiAkhir": 76.89, "persentase": "76.9%", "predikat": "B", "komentar": ""}, {"idx": 22, "kategori": "Min In", "no": "22", "nama": "Emmeline Grace Setia", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 012", "tanggaNada": 76.0, "etude1": 80.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 79.0, "nilaiAkhir": 78.56, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 23, "kategori": "Min In", "no": "23", "nama": "Alleandra Gracelynne Suryaputri", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 85.5, "etude1": 85.0, "etude2": 83.5, "polifon": "", "sonatine": "", "lagu1": 85.67, "lagu2": "", "nilaiAkhir": 85.0, "persentase": "85%", "predikat": "B+", "komentar": ""}, {"idx": 24, "kategori": "Min In", "no": "24", "nama": "Freya Jovanna Irawan", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 022", "tanggaNada": "", "etude1": 79.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 81.33, "lagu2": 80.0, "nilaiAkhir": 80.78, "persentase": "80.8%", "predikat": "B", "komentar": ""}, {"idx": 25, "kategori": "Min In", "no": "25", "nama": "Kevin Bagdjana", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 022", "tanggaNada": "", "etude1": 76.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 76.33, "lagu2": 75.0, "nilaiAkhir": 75.89, "persentase": "75.9%", "predikat": "B-", "komentar": ""}, {"idx": 26, "kategori": "Min In", "no": "26", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 84.33, "etude1": 84.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 88.0, "nilaiAkhir": 86.17, "persentase": "86.2%", "predikat": "A-", "komentar": ""}, {"idx": 27, "kategori": "Min In", "no": "27", "nama": "Faiqa Shaqila Gianti", "cabang": "S", "instrumen": "GITAR", "tingkat": "GR. II", "tanggaNada": 81.67, "etude1": 87.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.67, "lagu2": 87.67, "nilaiAkhir": 85.92, "persentase": "85.9%", "predikat": "B+", "komentar": ""}, {"idx": 28, "kategori": "Min In", "no": "28", "nama": "Paul Franz Wiraputera", "cabang": "S", "instrumen": "CELLO", "tingkat": "GR. II", "tanggaNada": 82.67, "etude1": 84.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 87.67, "lagu2": "", "nilaiAkhir": 84.89, "persentase": "84.9%", "predikat": "B+", "komentar": ""}, {"idx": 29, "kategori": "Min In", "no": "29", "nama": "Bram Abrisam Polman", "cabang": "S", "instrumen": "GITAR", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 83.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.0, "lagu2": 87.67, "nilaiAkhir": 84.25, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 30, "kategori": "Min In", "no": "30", "nama": "Lidya Iriani Kartikasari Kesaulya", "cabang": "S", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 78.33, "etude1": 81.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 81.67, "lagu2": "", "nilaiAkhir": 80.55, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 31, "kategori": "Min In", "no": "31", "nama": "Timothy Hiro Polii", "cabang": "S", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 76.67, "etude1": 77.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 76.67, "lagu2": "", "nilaiAkhir": 77.0, "persentase": "77%", "predikat": "B", "komentar": ""}, {"idx": 32, "kategori": "Min In", "no": "32", "nama": "Joe Tristan Pieter", "cabang": "P", "instrumen": "BIOLA", "tingkat": "GR. III", "tanggaNada": 87.67, "etude1": 87.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 89.67, "nilaiAkhir": 88.25, "persentase": "88.3%", "predikat": "A-", "komentar": ""}, {"idx": 33, "kategori": "Min In", "no": "33", "nama": "Dave Jody Christian", "cabang": "LAINNYA", "instrumen": "GITAR", "tingkat": "PC III", "tanggaNada": "", "etude1": 86.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.33, "lagu2": 88.33, "nilaiAkhir": 87.78, "persentase": "87.8%", "predikat": "A-", "komentar": ""}, {"idx": 34, "kategori": "Piano EL. III - GR. II", "no": "1", "nama": "Danielle Jane Ambarita", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 77.5, "etude1": 77.5, "etude2": 76.0, "polifon": "", "sonatine": 77.0, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 77.4, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 35, "kategori": "Piano EL. III - GR. II", "no": "2", "nama": "Muhammad Alfath Yamin", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 87.0, "etude2": 87.0, "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 89.5, "nilaiAkhir": 86.3, "persentase": "86.3%", "predikat": "A-", "komentar": ""}, {"idx": 36, "kategori": "Piano EL. III - GR. II", "no": "3", "nama": "Joshua Benedict M.M", "cabang": "G", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 76.0, "etude1": 77.5, "etude2": 77.5, "polifon": "", "sonatine": "", "lagu1": 77.5, "lagu2": 77.5, "nilaiAkhir": 77.4, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 37, "kategori": "Piano EL. III - GR. II", "no": "4", "nama": "Jace Irianto", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.0, "etude1": 79.5, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 79.0, "lagu2": 79.0, "nilaiAkhir": 78.9, "persentase": "78.9%", "predikat": "B", "komentar": ""}, {"idx": 38, "kategori": "Piano EL. III - GR. II", "no": "5", "nama": "Benjamin Marpaung", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 77.5, "etude1": 77.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 76.0, "nilaiAkhir": 77.2, "persentase": "77.2%", "predikat": "B", "komentar": ""}, {"idx": 39, "kategori": "Piano EL. III - GR. II", "no": "6", "nama": "Servo Abhimata Ginting", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 83.5, "etude1": 82.5, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 83.5, "lagu2": "", "nilaiAkhir": 82.38, "persentase": "82.4%", "predikat": "B+", "komentar": ""}, {"idx": 40, "kategori": "Piano EL. III - GR. II", "no": "7", "nama": "Makala Altanadi Syaputra", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 76.0, "etude2": 78.0, "polifon": "", "sonatine": 77.0, "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 78.08, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 41, "kategori": "Piano EL. III - GR. II", "no": "8", "nama": "Abigail Prakajaya", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 89.0, "etude2": 90.0, "polifon": "", "sonatine": 95.0, "lagu1": 95.0, "lagu2": "", "nilaiAkhir": 90.8, "persentase": "90.8%", "predikat": "A-", "komentar": ""}, {"idx": 42, "kategori": "Piano EL. III - GR. II", "no": "9", "nama": "Kathleen Marpaung", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 76.0, "etude1": 79.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 78.6, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 43, "kategori": "Piano EL. III - GR. II", "no": "10", "nama": "Gricelda Lilian Silitonga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 82.5, "etude2": 78.0, "polifon": "", "sonatine": 78.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.3, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 44, "kategori": "Piano EL. III - GR. II", "no": "11", "nama": "Mikhaila Sugiharto Iskandar", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 82.5, "etude1": 86.0, "etude2": 90.0, "polifon": "", "sonatine": "", "lagu1": 90.0, "lagu2": 90.0, "nilaiAkhir": 87.7, "persentase": "87.7%", "predikat": "A-", "komentar": ""}, {"idx": 45, "kategori": "Piano EL. III - GR. II", "no": "12", "nama": "Abigail Fiola Siregar", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 78.0, "etude2": 78.5, "polifon": "", "sonatine": 76.5, "lagu1": 76.5, "lagu2": "", "nilaiAkhir": 77.5, "persentase": "77.5%", "predikat": "B", "komentar": ""}, {"idx": 46, "kategori": "Piano EL. III - GR. II", "no": "13", "nama": "Graciauli Seraphim Simamora", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 77.0, "etude1": 75.5, "etude2": 75.0, "polifon": "", "sonatine": 74.0, "lagu1": 75.0, "lagu2": "", "nilaiAkhir": 75.3, "persentase": "75.3%", "predikat": "B-", "komentar": ""}, {"idx": 47, "kategori": "Piano EL. III - GR. II", "no": "14", "nama": "Rendy Sutanto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 83.0, "etude1": 83.5, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 83.5, "nilaiAkhir": 83.8, "persentase": "83.8%", "predikat": "B+", "komentar": ""}, {"idx": 48, "kategori": "Piano EL. III - GR. II", "no": "15", "nama": "Guinevere Pelia Ong", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 85.0, "etude1": 84.0, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 84.0, "nilaiAkhir": 84.4, "persentase": "84.4%", "predikat": "B+", "komentar": ""}, {"idx": 49, "kategori": "Piano EL. III - GR. II", "no": "16", "nama": "Cassandra Mergery Lie", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.5, "etude1": 79.0, "etude2": 80.0, "polifon": "", "sonatine": 79.5, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.28, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 50, "kategori": "Piano EL. III - GR. II", "no": "17", "nama": "Arvani Maldiva Arki", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.5, "etude1": 79.0, "etude2": 79.0, "polifon": "", "sonatine": 77.0, "lagu1": 83.5, "lagu2": "", "nilaiAkhir": 79.8, "persentase": "79.8%", "predikat": "B", "komentar": ""}, {"idx": 51, "kategori": "Piano EL. III - GR. II", "no": "18", "nama": "Harvey Edward Kurniawan", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 81.0, "etude1": 82.5, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 82.0, "lagu2": 84.0, "nilaiAkhir": 82.7, "persentase": "82.7%", "predikat": "B+", "komentar": ""}, {"idx": 52, "kategori": "Piano EL. III - GR. II", "no": "19", "nama": "Nikita Hartono", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 81.0, "etude1": 80.5, "etude2": 80.5, "polifon": "", "sonatine": "", "lagu1": 80.5, "lagu2": 80.0, "nilaiAkhir": 80.5, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 53, "kategori": "Piano EL. III - GR. II", "no": "20", "nama": "Nikola Hartono", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 77.5, "etude1": 83.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 78.0, "lagu2": 80.0, "nilaiAkhir": 79.05, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 54, "kategori": "Piano EL. III - GR. II", "no": "21", "nama": "Timothy Rendo Purba", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 75.0, "etude2": 75.0, "polifon": "", "sonatine": "", "lagu1": "", "lagu2": 75.0, "nilaiAkhir": 75.0, "persentase": "75%", "predikat": "B-", "komentar": ""}, {"idx": 55, "kategori": "Piano EL. III - GR. II", "no": "22", "nama": "Camille Lingkan L. Sangian", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 79.5, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 86.0, "nilaiAkhir": 82.2, "persentase": "82.2%", "predikat": "B+", "komentar": ""}, {"idx": 56, "kategori": "Piano EL. III - GR. II", "no": "23", "nama": "Ailova Sachi Faradisa", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 79.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": "", "nilaiAkhir": 77.25, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 57, "kategori": "Piano EL. III - GR. II", "no": "24", "nama": "Rowena", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 79.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 58, "kategori": "Piano EL. III - GR. II", "no": "25", "nama": "Julian Ong", "cabang": "G", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.5, "etude1": 77.0, "etude2": 77.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 78.0, "nilaiAkhir": 77.35, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 59, "kategori": "Piano EL. III - GR. II", "no": "26", "nama": "Arraisha Putri Vhisesha", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 82.0, "etude2": 81.0, "polifon": "", "sonatine": "", "lagu1": 83.5, "lagu2": 83.5, "nilaiAkhir": 81.1, "persentase": "81.1%", "predikat": "B+", "komentar": ""}, {"idx": 60, "kategori": "Piano EL. III - GR. II", "no": "27", "nama": "Keiko Gaia Irfanka", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 61, "kategori": "Piano EL. III - GR. II", "no": "28", "nama": "Chelsea Natalie Tan", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 82.0, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 62, "kategori": "Piano EL. III - GR. II", "no": "29", "nama": "Chloe Natalie Tan", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 81.0, "etude2": 79.5, "polifon": "", "sonatine": 88.0, "lagu1": "", "lagu2": 85.0, "nilaiAkhir": 82.97, "persentase": "83%", "predikat": "B+", "komentar": ""}, {"idx": 63, "kategori": "Piano EL. III - GR. II", "no": "30", "nama": "Hugo Reyndra", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.5, "etude1": 81.0, "etude2": 78.0, "polifon": "", "sonatine": 79.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.95, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 64, "kategori": "Piano EL. III - GR. II", "no": "31", "nama": "Ethan Setiaputra", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 76.5, "etude1": 80.5, "etude2": 79.0, "polifon": 80.0, "sonatine": 78.0, "lagu1": "", "lagu2": 81.0, "nilaiAkhir": 78.97, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 65, "kategori": "Piano EL. III - GR. II", "no": "32", "nama": "Florien Jezriel Irawan", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 81.5, "lagu2": 78.0, "nilaiAkhir": 79.7, "persentase": "79.7%", "predikat": "B", "komentar": ""}, {"idx": 66, "kategori": "Piano EL. III - GR. II", "no": "33", "nama": "Benedictus Edward Surya", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 78.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": "", "lagu2": 77.5, "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 67, "kategori": "Piano EL. III - GR. II", "no": "34", "nama": "Dylan Rose Sulaiman", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 86.0, "etude2": 79.5, "polifon": "", "sonatine": 88.0, "lagu1": "", "lagu2": 89.0, "nilaiAkhir": 85.15, "persentase": "85.2%", "predikat": "B+", "komentar": ""}, {"idx": 68, "kategori": "Piano EL. III - GR. II", "no": "35", "nama": "Reiner Jaden Lynkho", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 84.5, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 81.0, "lagu2": 80.0, "nilaiAkhir": 81.15, "persentase": "81.2%", "predikat": "B+", "komentar": ""}, {"idx": 69, "kategori": "Piano EL. III - GR. II", "no": "36", "nama": "Nicholas Prijatna Witoyo", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.0, "etude1": 75.0, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 78.6, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 70, "kategori": "Piano EL. III - GR. II", "no": "37", "nama": "Daniel Liu Sunjaya", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 78.5, "etude2": 78.5, "polifon": "", "sonatine": 75.5, "lagu1": 75.0, "lagu2": "", "nilaiAkhir": 77.97, "persentase": "78%", "predikat": "B", "komentar": ""}, {"idx": 71, "kategori": "Piano EL. III - GR. II", "no": "38", "nama": "Keita Parmathastri", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 84.0, "etude1": 82.0, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 89.0, "nilaiAkhir": 85.1, "persentase": "85.1%", "predikat": "B+", "komentar": ""}, {"idx": 72, "kategori": "Piano EL. III - GR. II", "no": "39", "nama": "Gabriela Karina Tumanggor", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 81.5, "etude1": 78.0, "etude2": 78.0, "polifon": 80.0, "sonatine": "", "lagu1": 79.0, "lagu2": 80.0, "nilaiAkhir": 79.3, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 73, "kategori": "Piano EL. III - GR. II", "no": "40", "nama": "Brooklyn Olivia Sitompul", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 80.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": 82.0, "lagu2": 87.5, "nilaiAkhir": 81.5, "persentase": "81.5%", "predikat": "B+", "komentar": ""}, {"idx": 74, "kategori": "Piano EL. III - GR. II", "no": "41", "nama": "Lidya Iriani Kartikasari Kesaulya", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.0, "etude1": 86.0, "etude2": 87.0, "polifon": "", "sonatine": 83.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 83.5, "persentase": "83.5%", "predikat": "B+", "komentar": ""}, {"idx": 75, "kategori": "Piano EL. III - GR. II", "no": "42", "nama": "Rajna Mahistha", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 76.0, "etude1": 75.0, "etude2": 77.5, "polifon": "", "sonatine": 74.5, "lagu1": 90.0, "lagu2": "", "nilaiAkhir": 77.17, "persentase": "77.2%", "predikat": "B", "komentar": ""}, {"idx": 76, "kategori": "Piano EL. III - GR. II", "no": "43", "nama": "Christopher Luke Polii", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 89.0, "etude2": 77.5, "polifon": "", "sonatine": 81.5, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 81.4, "persentase": "81.4%", "predikat": "B+", "komentar": ""}, {"idx": 77, "kategori": "Piano EL. III - GR. II", "no": "44", "nama": "Keila Candice Budiman", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 92.5, "etude2": 92.5, "polifon": "", "sonatine": 95.0, "lagu1": 95.0, "lagu2": "", "nilaiAkhir": 92.2, "persentase": "92.2%", "predikat": "A", "komentar": ""}, {"idx": 78, "kategori": "Piano EL. III - GR. II", "no": "45", "nama": "Joan Karolyn Natanael", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.5, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": 80.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 79, "kategori": "Piano EL. III - GR. II", "no": "46", "nama": "Moselle Kosasih", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.5, "etude1": 78.5, "etude2": 77.0, "polifon": "", "sonatine": 77.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 78.13, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 80, "kategori": "Piano EL. III - GR. II", "no": "47", "nama": "Putu Anandamaya Paramita", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 81.5, "etude2": 81.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 88.0, "nilaiAkhir": 81.27, "persentase": "81.3%", "predikat": "B+", "komentar": ""}, {"idx": 81, "kategori": "Piano EL. III - GR. II", "no": "48", "nama": "Ameera Shahnaz Pearl Nitipradja", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 77.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 77.38, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 82, "kategori": "Piano EL. III - GR. II", "no": "49", "nama": "Irena Ruslim", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 83, "kategori": "Piano EL. III - GR. II", "no": "50", "nama": "Theodore Austin Tan", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 84, "kategori": "Piano EL. III - GR. II", "no": "51", "nama": "Shi Yuqin (Salis )", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 79.0, "etude1": 79.0, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 85, "kategori": "Piano EL. III - GR. II", "no": "52", "nama": "Chen Jinyi (Alina)", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.5, "etude1": 78.0, "etude2": 80.5, "polifon": "", "sonatine": 81.5, "lagu1": 78.0, "lagu2": "", "nilaiAkhir": 80.84, "persentase": "80.8%", "predikat": "B", "komentar": ""}, {"idx": 86, "kategori": "Piano EL. III - GR. II", "no": "53", "nama": "Harvey Flint Ko", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 78.0, "etude1": 81.0, "etude2": 85.0, "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 90.0, "nilaiAkhir": 84.6, "persentase": "84.6%", "predikat": "B+", "komentar": ""}, {"idx": 87, "kategori": "Piano EL. III - GR. II", "no": "54", "nama": "Aileen Gumanti", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 83.5, "etude1": 80.0, "etude2": 78.0, "polifon": "", "sonatine": 80.0, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 88, "kategori": "Piano EL. III - GR. II", "no": "55", "nama": "Kimberly Zefanya Anderson", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.5, "etude1": 85.0, "etude2": 84.0, "polifon": "", "sonatine": 82.5, "lagu1": 51.5, "lagu2": "", "nilaiAkhir": 77.1, "persentase": "77.1%", "predikat": "B", "komentar": ""}, {"idx": 89, "kategori": "Piano EL. III - GR. II", "no": "56", "nama": "James Anthony Hendrata", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.0, "etude1": 83.0, "etude2": 79.0, "polifon": "", "sonatine": 79.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 81.7, "persentase": "81.7%", "predikat": "B+", "komentar": ""}, {"idx": 90, "kategori": "Piano EL. III - GR. II", "no": "57", "nama": "Orville Noah Ervin", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 84.0, "etude1": 80.5, "etude2": 82.0, "polifon": "", "sonatine": 80.0, "lagu1": "", "lagu2": 78.0, "nilaiAkhir": 80.9, "persentase": "80.9%", "predikat": "B", "komentar": ""}, {"idx": 91, "kategori": "Piano EL. III - GR. II", "no": "58", "nama": "Joseph Nathan Won", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 76.5, "etude2": 77.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 77.0, "nilaiAkhir": 76.6, "persentase": "76.6%", "predikat": "B", "komentar": ""}, {"idx": 92, "kategori": "Piano EL. III - GR. II", "no": "59", "nama": "Sabrina Iffah Dahayu Ulum", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 93, "kategori": "Piano EL. III - GR. II", "no": "60", "nama": "Sarah Kamila Ulum", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": 79.0, "lagu1": 80.0, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 94, "kategori": "Piano EL. III - GR. II", "no": "61", "nama": "Liora Natalia", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 89.0, "etude2": 83.5, "polifon": "", "sonatine": 84.5, "lagu1": 84.5, "lagu2": "", "nilaiAkhir": 85.5, "persentase": "85.5%", "predikat": "B+", "komentar": ""}, {"idx": 95, "kategori": "Piano EL. III - GR. II", "no": "62", "nama": "Nathanael Harianto", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": 79.0, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.35, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 96, "kategori": "Piano EL. III - GR. II", "no": "63", "nama": "Chloe Clementine Ong", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.0, "etude1": 80.5, "etude2": 81.0, "polifon": "", "sonatine": 82.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 80.4, "persentase": "80.4%", "predikat": "B", "komentar": ""}, {"idx": 97, "kategori": "Piano EL. III - GR. II", "no": "64", "nama": "Gabriella Jessica Hidayat", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 84.0, "etude1": 84.5, "etude2": 87.0, "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 88.5, "nilaiAkhir": 86.4, "persentase": "86.4%", "predikat": "A-", "komentar": ""}, {"idx": 98, "kategori": "Piano EL. III - GR. II", "no": "65", "nama": "Marc Jonathan Lim", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 82.0, "etude2": 79.5, "polifon": "", "sonatine": 84.5, "lagu1": "", "lagu2": 79.5, "nilaiAkhir": 81.47, "persentase": "81.5%", "predikat": "B+", "komentar": ""}, {"idx": 99, "kategori": "Piano EL. III - GR. II", "no": "66", "nama": "Charlotte Alice Sanusi", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 79.5, "etude2": 85.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 83.5, "nilaiAkhir": 81.4, "persentase": "81.4%", "predikat": "B+", "komentar": ""}, {"idx": 100, "kategori": "Piano EL. III - GR. II", "no": "67", "nama": "Dewi Fameilia", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 80.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": 78.5, "nilaiAkhir": 78.1, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 101, "kategori": "Piano EL. III - GR. II", "no": "68", "nama": "Hilda Fadillah Maulani.", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 78.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": 78.5, "nilaiAkhir": 78.1, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 102, "kategori": "Piano EL. III - GR. II", "no": "69", "nama": "Jayden Elchannan Timothy", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.5, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 79.5, "nilaiAkhir": 79.8, "persentase": "79.8%", "predikat": "B", "komentar": ""}, {"idx": 103, "kategori": "Piano EL. III - GR. II", "no": "70", "nama": "Clement Theodore", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 87.0, "etude1": 81.5, "etude2": 81.5, "polifon": "", "sonatine": "", "lagu1": 81.5, "lagu2": 82.0, "nilaiAkhir": 82.7, "persentase": "82.7%", "predikat": "B+", "komentar": ""}, {"idx": 104, "kategori": "Piano EL. III - GR. II", "no": "20", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 79.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 79.0, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 105, "kategori": "Piano GR. III - GR. V", "no": "1", "nama": "Alicia Purnomo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 81.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 82.5, "lagu1": "", "lagu2": 83.5, "nilaiAkhir": 81.2, "persentase": "81.2%", "predikat": "B+", "komentar": ""}, {"idx": 106, "kategori": "Piano GR. III - GR. V", "no": "2", "nama": "Meiyi Eldira", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.5, "etude1": 80.5, "etude2": "", "polifon": 77.5, "sonatine": 84.5, "lagu1": "", "lagu2": 79.5, "nilaiAkhir": 79.9, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 107, "kategori": "Piano GR. III - GR. V", "no": "3", "nama": "Orchylia Giofani", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 76.5, "etude1": 76.5, "etude2": "", "polifon": 76.0, "sonatine": 78.5, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 76.7, "persentase": "76.7%", "predikat": "B", "komentar": ""}, {"idx": 108, "kategori": "Piano GR. III - GR. V", "no": "4", "nama": "Emily Irianto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 79.5, "etude1": 75.0, "etude2": 79.5, "polifon": "", "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.28, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 109, "kategori": "Piano GR. III - GR. V", "no": "5", "nama": "Fabian Raphael Lingga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 79.0, "etude1": 78.5, "etude2": "", "polifon": 77.5, "sonatine": 80.0, "lagu1": "", "lagu2": 77.0, "nilaiAkhir": 78.4, "persentase": "78.4%", "predikat": "B", "komentar": ""}, {"idx": 110, "kategori": "Piano GR. III - GR. V", "no": "6", "nama": "Giavanya Tiursaly Adena Sihotang", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 78.5, "etude1": 79.5, "etude2": 77.0, "polifon": 75.0, "sonatine": 77.0, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 77.47, "persentase": "77.5%", "predikat": "B", "komentar": ""}, {"idx": 111, "kategori": "Piano GR. III - GR. V", "no": "7", "nama": "Abigail Briella Kurniawan", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.5, "etude1": 79.5, "etude2": 82.5, "polifon": "", "sonatine": 83.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 81.8, "persentase": "81.8%", "predikat": "B+", "komentar": ""}, {"idx": 112, "kategori": "Piano GR. III - GR. V", "no": "8", "nama": "Rener Louis", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 78.5, "polifon": 78.0, "sonatine": 79.0, "lagu1": 78.0, "lagu2": "", "nilaiAkhir": 78.84, "persentase": "78.8%", "predikat": "B", "komentar": ""}, {"idx": 113, "kategori": "Piano GR. III - GR. V", "no": "9", "nama": "Madelyn Halim", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.0, "etude1": 78.5, "etude2": 79.5, "polifon": 72.5, "sonatine": 76.0, "lagu1": 73.0, "lagu2": 76.0, "nilaiAkhir": 76.34, "persentase": "76.3%", "predikat": "B", "komentar": ""}, {"idx": 114, "kategori": "Piano GR. III - GR. V", "no": "10", "nama": "Jonathan Kenzie Lo", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.0, "etude1": 80.0, "etude2": "", "polifon": 80.0, "sonatine": 80.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 115, "kategori": "Piano GR. III - GR. V", "no": "11", "nama": "Jacqueline Alexandra Prasetyo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 81.0, "etude1": 80.0, "etude2": "", "polifon": 78.0, "sonatine": 80.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 116, "kategori": "Piano GR. III - GR. V", "no": "12", "nama": "Gili Shallom Acikalare Lemmuela", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 77.0, "etude1": 79.0, "etude2": "", "polifon": 81.0, "sonatine": 80.5, "lagu1": 81.0, "lagu2": 78.0, "nilaiAkhir": 79.4, "persentase": "79.4%", "predikat": "B", "komentar": ""}, {"idx": 117, "kategori": "Piano GR. III - GR. V", "no": "13", "nama": "Jose Federick Amadeo Lingga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 78.0, "etude1": 79.0, "etude2": "", "polifon": 79.0, "sonatine": 79.0, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 78.8, "persentase": "78.8%", "predikat": "B", "komentar": ""}, {"idx": 118, "kategori": "Piano GR. III - GR. V", "no": "14", "nama": "Refan Chandra Sutanto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 79.0, "etude1": 80.0, "etude2": 81.0, "polifon": "", "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 119, "kategori": "Piano GR. III - GR. V", "no": "15", "nama": "Ivy Varadis Utomo", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.5, "etude1": 79.0, "etude2": "", "polifon": 78.0, "sonatine": 79.5, "lagu1": 82.0, "lagu2": "", "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 120, "kategori": "Piano GR. III - GR. V", "no": "16", "nama": "Kelly Christina", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.5, "etude1": 78.0, "etude2": "", "polifon": 81.0, "sonatine": 81.5, "lagu1": "", "lagu2": 81.5, "nilaiAkhir": 80.92, "persentase": "80.9%", "predikat": "B", "komentar": ""}, {"idx": 121, "kategori": "Piano GR. III - GR. V", "no": "17", "nama": "Emmeline Grace Setia", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.0, "etude1": 79.0, "etude2": "", "polifon": 76.5, "sonatine": 77.0, "lagu1": 77.0, "lagu2": "", "nilaiAkhir": 77.3, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 122, "kategori": "Piano GR. III - GR. V", "no": "18", "nama": "Keera Valerie Prasetyo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 79.0, "etude1": 80.0, "etude2": "", "polifon": 78.0, "sonatine": 78.0, "lagu1": 76.5, "lagu2": "", "nilaiAkhir": 78.4, "persentase": "78.4%", "predikat": "B", "komentar": ""}, {"idx": 123, "kategori": "Piano GR. III - GR. V", "no": "19", "nama": "Kaylee Jaden Lynkho", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.0, "etude1": 78.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 124, "kategori": "Piano GR. III - GR. V", "no": "20", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 125, "kategori": "Piano GR. III - GR. V", "no": "21", "nama": "Freya Jovanna Irawan", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 79.0, "etude1": 77.5, "etude2": "", "polifon": 78.0, "sonatine": 77.0, "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 78.0, "persentase": "78%", "predikat": "B", "komentar": ""}, {"idx": 126, "kategori": "Piano GR. III - GR. V", "no": "22", "nama": "Nathanael W", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 76.0, "etude1": 76.0, "etude2": 78.0, "polifon": 78.0, "sonatine": 78.0, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 76.88, "persentase": "76.9%", "predikat": "B", "komentar": ""}, {"idx": 127, "kategori": "Piano GR. III - GR. V", "no": "23", "nama": "Alexander Lai", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 77.0, "etude1": 76.0, "etude2": 79.5, "polifon": "", "sonatine": 74.5, "lagu1": "", "lagu2": 75.0, "nilaiAkhir": 76.7, "persentase": "76.7%", "predikat": "B", "komentar": ""}, {"idx": 128, "kategori": "Piano GR. III - GR. V", "no": "26", "nama": "Asha Azalia Manasye Santoso", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 81.5, "etude1": 82.5, "etude2": "", "polifon": 81.5, "sonatine": 82.5, "lagu1": 88.0, "lagu2": 80.0, "nilaiAkhir": 82.4, "persentase": "82.4%", "predikat": "B+", "komentar": ""}, {"idx": 129, "kategori": "Piano GR. III - GR. V", "no": "27", "nama": "Christopher Amadeo", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 77.5, "etude1": 80.0, "etude2": 78.5, "polifon": "", "sonatine": 79.0, "lagu1": "", "lagu2": 82.0, "nilaiAkhir": 79.0, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 130, "kategori": "Piano GR. III - GR. V", "no": "28", "nama": "Rechelle Charisse Lim", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 75.0, "etude1": 78.0, "etude2": 78.0, "polifon": "", "sonatine": 78.0, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 77.6, "persentase": "77.6%", "predikat": "B", "komentar": ""}, {"idx": 131, "kategori": "Piano GR. III - GR. V", "no": "29", "nama": "Joshua Jordan Panjaitan", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 79.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 80.5, "lagu1": 82.0, "lagu2": "", "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 132, "kategori": "Piano GR. III - GR. V", "no": "30", "nama": "Gabriella Eunike Sidabalok", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 77.5, "etude1": 78.5, "etude2": "", "polifon": 77.0, "sonatine": 78.0, "lagu1": 81.0, "lagu2": "", "nilaiAkhir": 78.65, "persentase": "78.7%", "predikat": "B", "komentar": ""}, {"idx": 133, "kategori": "Piano GR. III - GR. V", "no": "31", "nama": "Charice Jovani Wong", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 78.0, "etude1": 78.0, "etude2": "", "polifon": 78.0, "sonatine": 79.0, "lagu1": "", "lagu2": 78.0, "nilaiAkhir": 78.2, "persentase": "78.2%", "predikat": "B", "komentar": ""}, {"idx": 134, "kategori": "Piano GR. III - GR. V", "no": "32", "nama": "Sean Immanuel Marthen", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.0, "etude1": 80.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 135, "kategori": "Piano GR. III - GR. V", "no": "33", "nama": "Emily Grace Tejasukmana", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.9, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 136, "kategori": "Piano GR. III - GR. V", "no": "34", "nama": "Kenzo Arizona", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 137, "kategori": "Piano GR. VI ++", "no": "1", "nama": "Muhammad Dwiputra Budiatmojo", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 80.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 80.5, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 138, "kategori": "Piano GR. VI ++", "no": "2", "nama": "Anajwa Faina Mustika Wiwadi", "cabang": "B", "instrumen": "PIANO", "tingkat": "PRA PC", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 78.5, "lagu1": 82.5, "lagu2": 82.0, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 139, "kategori": "Piano GR. VI ++", "no": "3", "nama": "Jesslyn Florencia Prawira", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": 84.0, "etude2": "", "polifon": 83.5, "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 83.75, "persentase": "83.8%", "predikat": "B+", "komentar": ""}, {"idx": 140, "kategori": "Piano GR. VI ++", "no": "4", "nama": "Christoford Haydn Nugroho", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 85.0, "lagu1": 86.0, "lagu2": 87.5, "nilaiAkhir": 86.16, "persentase": "86.2%", "predikat": "A-", "komentar": ""}, {"idx": 141, "kategori": "Piano GR. VI ++", "no": "5", "nama": "Michelle Angelina", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": 87.0, "etude2": 85.5, "polifon": 88.5, "sonatine": 90.0, "lagu1": 89.5, "lagu2": 86.5, "nilaiAkhir": 87.84, "persentase": "87.8%", "predikat": "A-", "komentar": ""}, {"idx": 142, "kategori": "Piano GR. VI ++", "no": "6", "nama": "Teresa Wynne Deanita", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 91.0, "lagu1": 89.5, "lagu2": 89.5, "nilaiAkhir": 90.0, "persentase": "90%", "predikat": "A-", "komentar": ""}, {"idx": 143, "kategori": "Piano GR. VI ++", "no": "7", "nama": "Ella Yohana Zheng", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 87.5, "lagu1": 91.0, "lagu2": 91.5, "nilaiAkhir": 90.0, "persentase": "90%", "predikat": "A-", "komentar": ""}, {"idx": 144, "kategori": "Piano GR. VI ++", "no": "8", "nama": "Delfino Ferrari", "cabang": "G", "instrumen": "PIANO", "tingkat": "PC II", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 93.0, "lagu1": 91.5, "lagu2": 92.0, "nilaiAkhir": 92.16, "persentase": "92.2%", "predikat": "A", "komentar": ""}, {"idx": 145, "kategori": "Piano GR. VI ++", "no": "9", "nama": "Valerie Cathleen H", "cabang": "G", "instrumen": "PIANO", "tingkat": "PC II", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 78.0, "lagu1": 82.0, "lagu2": 81.0, "nilaiAkhir": 80.34, "persentase": "80.3%", "predikat": "B", "komentar": ""}, {"idx": 146, "kategori": "Piano GR. VI ++", "no": "10", "nama": "Alleandra Gracelynne Suryaputri", "cabang": "S", "instrumen": "PIANO", "tingkat": "PRA PC", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 89.0, "lagu1": 88.0, "lagu2": 90.0, "nilaiAkhir": 89.0, "persentase": "89%", "predikat": "A-", "komentar": ""}, {"idx": 147, "kategori": "Piano GR. VI ++", "no": "11", "nama": "Sophie Suhardiman", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 81.0, "lagu1": 80.5, "lagu2": 80.5, "nilaiAkhir": 80.66, "persentase": "80.7%", "predikat": "B", "komentar": ""}, {"idx": 148, "kategori": "Piano GR. VI ++", "no": "12", "nama": "Reina Diah Prashanti", "cabang": "P", "instrumen": "PIANO", "tingkat": "ME. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 82.0, "lagu2": 80.0, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 149, "kategori": "Piano GR. VI ++", "no": "13", "nama": "Vanessa Faradina Sukanta", "cabang": "P", "instrumen": "PIANO", "tingkat": "ME. I", "tanggaNada": "", "etude1": 87.5, "etude2": "", "polifon": 82.0, "sonatine": 79.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 84.0, "persentase": "84%", "predikat": "B+", "komentar": ""}, {"idx": 150, "kategori": "Piano GR. VI ++", "no": "14", "nama": "Christopher Adrel Sentana", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 89.0, "lagu1": 92.0, "lagu2": 90.0, "nilaiAkhir": 90.34, "persentase": "90.3%", "predikat": "A-", "komentar": ""}, {"idx": 151, "kategori": "Piano GR. VI ++", "no": "15", "nama": "Joshua Emmanuel Darmagiri", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": 82.5, "polifon": 83.5, "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 83.0, "persentase": "83%", "predikat": "B+", "komentar": ""}, {"idx": 152, "kategori": "Piano GR. VI ++", "no": "16", "nama": "Dylan Christian Kosim", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 90.5, "lagu1": 90.5, "lagu2": 90.0, "nilaiAkhir": 90.34, "persentase": "90.3%", "predikat": "A-", "komentar": ""}, {"idx": 153, "kategori": "Piano GR. VI ++", "no": "17", "nama": "Russell Moses Lim", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 86.0, "lagu1": 89.5, "lagu2": 86.0, "nilaiAkhir": 87.16, "persentase": "87.2%", "predikat": "A-", "komentar": ""}, {"idx": 154, "kategori": "Piano GR. VI ++", "no": "18", "nama": "Ethnan Ephraim Santoso", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 82.0, "etude1": 83.0, "etude2": "", "polifon": 82.0, "sonatine": 82.0, "lagu1": 84.0, "lagu2": 84.0, "nilaiAkhir": 82.83, "persentase": "82.8%", "predikat": "B+", "komentar": ""}, {"idx": 155, "kategori": "Piano GR. VI ++", "no": "24", "nama": "Rachel Liu Sunjaya", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 80.0, "etude1": 79.5, "etude2": "", "polifon": 79.5, "sonatine": 79.5, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}];
+    const DATA_LAPORAN = [{"idx": 1, "kategori": "Min In", "no": "1", "nama": "Kristan Rayanta Ginting", "cabang": "S", "instrumen": "GITAR", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 87.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 80.0, "nilaiAkhir": 84.34, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 2, "kategori": "Min In", "no": "2", "nama": "Nadya Anuraga Laksmini", "cabang": "B", "instrumen": "GITAR", "tingkat": "GR. I", "tanggaNada": 76.5, "etude1": 75.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 79.0, "lagu2": 76.5, "nilaiAkhir": 76.75, "persentase": "76.8%", "predikat": "B", "komentar": ""}, {"idx": 3, "kategori": "Min In", "no": "3", "nama": "Jesselyn Florencia Prawira", "cabang": "P", "instrumen": "GITAR", "tingkat": "MI 022", "tanggaNada": 79.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 87.5, "nilaiAkhir": 85.16, "persentase": "85.2%", "predikat": "B+", "komentar": ""}, {"idx": 4, "kategori": "Min In", "no": "4", "nama": "Gili Shallom Acikalare Lemmuela", "cabang": "B", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 87.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 91.5, "lagu2": 89.0, "nilaiAkhir": 89.33, "persentase": "89.3%", "predikat": "A-", "komentar": ""}, {"idx": 5, "kategori": "Min In", "no": "5", "nama": "Jose Federick Amadeo Lingga", "cabang": "S", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 87.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 90.0, "lagu2": 87.5, "nilaiAkhir": 88.34, "persentase": "88.3%", "predikat": "A-", "komentar": ""}, {"idx": 6, "kategori": "Min In", "no": "6", "nama": "Serena Lim", "cabang": "P", "instrumen": "BIOLA", "tingkat": "GR. II", "tanggaNada": 87.67, "etude1": 86.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 87.67, "lagu2": 87.5, "nilaiAkhir": 86.75, "persentase": "86.8%", "predikat": "A-", "komentar": ""}, {"idx": 7, "kategori": "Min In", "no": "7", "nama": "Arvani Maldiva Arki", "cabang": "B", "instrumen": "BIOLA", "tingkat": "MI 012", "tanggaNada": 76.33, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 8, "kategori": "Min In", "no": "8", "nama": "Fabian Raphael Lingga", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 87.5, "etude2": 85.0, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 90.0, "nilaiAkhir": 84.34, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 9, "kategori": "Min In", "no": "9", "nama": "Artia Rea Hutabarat", "cabang": "S", "instrumen": "BIOLA", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 83.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 87.67, "nilaiAkhir": 84.0, "persentase": "84%", "predikat": "B+", "komentar": ""}, {"idx": 10, "kategori": "Min In", "no": "10", "nama": "Joshua Emmanuel Darmagiri", "cabang": "K", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 76.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 78.33, "lagu2": 79.33, "nilaiAkhir": 77.89, "persentase": "77.9%", "predikat": "B", "komentar": ""}, {"idx": 11, "kategori": "Min In", "no": "11", "nama": "Christoford Haydn Nugroho", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 87.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.0, "lagu2": 88.33, "nilaiAkhir": 85.94, "persentase": "85.9%", "predikat": "B+", "komentar": ""}, {"idx": 12, "kategori": "Min In", "no": "12", "nama": "Keera Valerie Prasetyo", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 012", "tanggaNada": "", "etude1": 79.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.89, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 13, "kategori": "Min In", "no": "13", "nama": "Peter", "cabang": "G", "instrumen": "VOKAL", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 83.33, "etude2": 80.0, "polifon": 80.0, "sonatine": "", "lagu1": 86.67, "lagu2": 90.0, "nilaiAkhir": 85.44, "persentase": "85.4%", "predikat": "B+", "komentar": ""}, {"idx": 14, "kategori": "Min In", "no": "14", "nama": "Michelle Angelina", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 80.0, "etude1": 85.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 84.33, "lagu2": 83.33, "nilaiAkhir": 83.17, "persentase": "83.2%", "predikat": "B+", "komentar": ""}, {"idx": 15, "kategori": "Min In", "no": "15", "nama": "Kelly Christina", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 83.33, "etude1": 81.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 82.83, "persentase": "82.8%", "predikat": "B+", "komentar": ""}, {"idx": 16, "kategori": "Min In", "no": "16", "nama": "Mikhaila Sugiarto Iskandar", "cabang": "P", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 88.33, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 92.67, "lagu2": 93.33, "nilaiAkhir": 91.44, "persentase": "91.4%", "predikat": "A", "komentar": ""}, {"idx": 17, "kategori": "Min In", "no": "17", "nama": "Refan Chandra Susanto", "cabang": "K", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 84.0, "etude1": 85.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 83.33, "lagu2": 83.33, "nilaiAkhir": 83.92, "persentase": "83.9%", "predikat": "B+", "komentar": ""}, {"idx": 18, "kategori": "Min In", "no": "18", "nama": "Rener Louis", "cabang": "P", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 85.67, "etude1": 82.5, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 84.0, "lagu2": 83.33, "nilaiAkhir": 84.08, "persentase": "84.1%", "predikat": "B+", "komentar": ""}, {"idx": 19, "kategori": "Min In", "no": "19", "nama": "Jonathan Kenzie Lo", "cabang": "S", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 83.33, "etude1": 81.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.67, "lagu2": 85.0, "nilaiAkhir": 84.17, "persentase": "84.2%", "predikat": "B+", "komentar": ""}, {"idx": 20, "kategori": "Min In", "no": "20", "nama": "Sophie Suhardiman", "cabang": "G", "instrumen": "CELLO", "tingkat": "MI 012", "tanggaNada": 80.0, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 21, "kategori": "Min In", "no": "21", "nama": "David Lai", "cabang": "K", "instrumen": "BIOLA", "tingkat": "GR. II", "tanggaNada": 76.33, "etude1": 75.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 78.33, "lagu2": 78.0, "nilaiAkhir": 76.89, "persentase": "76.9%", "predikat": "B", "komentar": ""}, {"idx": 22, "kategori": "Min In", "no": "22", "nama": "Emmeline Grace Setia", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 012", "tanggaNada": 76.0, "etude1": 80.0, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 79.0, "nilaiAkhir": 78.56, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 23, "kategori": "Min In", "no": "23", "nama": "Alleandra Gracelynne Suryaputri", "cabang": "S", "instrumen": "BIOLA", "tingkat": "MI 022", "tanggaNada": 85.5, "etude1": 85.0, "etude2": 83.5, "polifon": "", "sonatine": "", "lagu1": 85.67, "lagu2": "", "nilaiAkhir": 85.0, "persentase": "85%", "predikat": "B+", "komentar": ""}, {"idx": 24, "kategori": "Min In", "no": "24", "nama": "Freya Jovanna Irawan", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 022", "tanggaNada": "", "etude1": 79.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 81.33, "lagu2": 80.0, "nilaiAkhir": 80.78, "persentase": "80.8%", "predikat": "B", "komentar": ""}, {"idx": 25, "kategori": "Min In", "no": "25", "nama": "Kevin Bagdjana", "cabang": "K", "instrumen": "VOKAL", "tingkat": "MI 022", "tanggaNada": "", "etude1": 76.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 76.33, "lagu2": 75.0, "nilaiAkhir": 75.89, "persentase": "75.9%", "predikat": "B-", "komentar": ""}, {"idx": 26, "kategori": "Min In", "no": "26", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "GITAR", "tingkat": "MI 012", "tanggaNada": 84.33, "etude1": 84.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 88.0, "nilaiAkhir": 86.17, "persentase": "86.2%", "predikat": "A-", "komentar": ""}, {"idx": 27, "kategori": "Min In", "no": "27", "nama": "Faiqa Shaqila Gianti", "cabang": "S", "instrumen": "GITAR", "tingkat": "GR. II", "tanggaNada": 81.67, "etude1": 87.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.67, "lagu2": 87.67, "nilaiAkhir": 85.92, "persentase": "85.9%", "predikat": "B+", "komentar": ""}, {"idx": 28, "kategori": "Min In", "no": "28", "nama": "Paul Franz Wiraputera", "cabang": "S", "instrumen": "CELLO", "tingkat": "GR. II", "tanggaNada": 82.67, "etude1": 84.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 87.67, "lagu2": "", "nilaiAkhir": 84.89, "persentase": "84.9%", "predikat": "B+", "komentar": ""}, {"idx": 29, "kategori": "Min In", "no": "29", "nama": "Bram Abrisam Polman", "cabang": "S", "instrumen": "GITAR", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 83.33, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 86.0, "lagu2": 87.67, "nilaiAkhir": 84.25, "persentase": "84.3%", "predikat": "B+", "komentar": ""}, {"idx": 30, "kategori": "Min In", "no": "30", "nama": "Lidya Iriani Kartikasari Kesaulya", "cabang": "S", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 78.33, "etude1": 81.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 81.67, "lagu2": "", "nilaiAkhir": 80.55, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 31, "kategori": "Min In", "no": "31", "nama": "Timothy Hiro Polii", "cabang": "S", "instrumen": "BIOLA", "tingkat": "EL. III", "tanggaNada": 76.67, "etude1": 77.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 76.67, "lagu2": "", "nilaiAkhir": 77.0, "persentase": "77%", "predikat": "B", "komentar": ""}, {"idx": 32, "kategori": "Min In", "no": "32", "nama": "Joe Tristan Pieter", "cabang": "P", "instrumen": "BIOLA", "tingkat": "GR. III", "tanggaNada": 87.67, "etude1": 87.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 89.67, "nilaiAkhir": 88.25, "persentase": "88.3%", "predikat": "A-", "komentar": ""}, {"idx": 33, "kategori": "Min In", "no": "33", "nama": "Dave Jody Christian", "cabang": "LAINNYA", "instrumen": "GITAR", "tingkat": "PC III", "tanggaNada": "", "etude1": 86.67, "etude2": "", "polifon": "", "sonatine": "", "lagu1": 88.33, "lagu2": 88.33, "nilaiAkhir": 87.78, "persentase": "87.8%", "predikat": "A-", "komentar": ""}, {"idx": 34, "kategori": "Piano EL. III - GR. II", "no": "1", "nama": "Danielle Jane Ambarita", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 77.5, "etude1": 77.5, "etude2": 76.0, "polifon": "", "sonatine": 77.0, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 77.4, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 35, "kategori": "Piano EL. III - GR. II", "no": "2", "nama": "Muhammad Alfath Yamin", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 87.0, "etude2": 87.0, "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 89.5, "nilaiAkhir": 86.3, "persentase": "86.3%", "predikat": "A-", "komentar": ""}, {"idx": 36, "kategori": "Piano EL. III - GR. II", "no": "3", "nama": "Joshua Benedict M.M", "cabang": "G", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 76.0, "etude1": 77.5, "etude2": 77.5, "polifon": "", "sonatine": "", "lagu1": 77.5, "lagu2": 77.5, "nilaiAkhir": 77.4, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 37, "kategori": "Piano EL. III - GR. II", "no": "4", "nama": "Jace Irianto", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.0, "etude1": 79.5, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 79.0, "lagu2": 79.0, "nilaiAkhir": 78.9, "persentase": "78.9%", "predikat": "B", "komentar": ""}, {"idx": 38, "kategori": "Piano EL. III - GR. II", "no": "5", "nama": "Benjamin Marpaung", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 77.5, "etude1": 77.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 76.0, "nilaiAkhir": 77.2, "persentase": "77.2%", "predikat": "B", "komentar": ""}, {"idx": 39, "kategori": "Piano EL. III - GR. II", "no": "6", "nama": "Servo Abhimata Ginting", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 83.5, "etude1": 82.5, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 83.5, "lagu2": "", "nilaiAkhir": 82.38, "persentase": "82.4%", "predikat": "B+", "komentar": ""}, {"idx": 40, "kategori": "Piano EL. III - GR. II", "no": "7", "nama": "Makala Altanadi Syaputra", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 76.0, "etude2": 78.0, "polifon": "", "sonatine": 77.0, "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 78.08, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 41, "kategori": "Piano EL. III - GR. II", "no": "8", "nama": "Abigail Prakajaya", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 89.0, "etude2": 90.0, "polifon": "", "sonatine": 95.0, "lagu1": 95.0, "lagu2": "", "nilaiAkhir": 90.8, "persentase": "90.8%", "predikat": "A-", "komentar": ""}, {"idx": 42, "kategori": "Piano EL. III - GR. II", "no": "9", "nama": "Kathleen Marpaung", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 76.0, "etude1": 79.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 78.6, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 43, "kategori": "Piano EL. III - GR. II", "no": "10", "nama": "Gricelda Lilian Silitonga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 82.5, "etude2": 78.0, "polifon": "", "sonatine": 78.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.3, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 44, "kategori": "Piano EL. III - GR. II", "no": "11", "nama": "Mikhaila Sugiharto Iskandar", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 82.5, "etude1": 86.0, "etude2": 90.0, "polifon": "", "sonatine": "", "lagu1": 90.0, "lagu2": 90.0, "nilaiAkhir": 87.7, "persentase": "87.7%", "predikat": "A-", "komentar": ""}, {"idx": 45, "kategori": "Piano EL. III - GR. II", "no": "12", "nama": "Abigail Fiola Siregar", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 78.0, "etude2": 78.5, "polifon": "", "sonatine": 76.5, "lagu1": 76.5, "lagu2": "", "nilaiAkhir": 77.5, "persentase": "77.5%", "predikat": "B", "komentar": ""}, {"idx": 46, "kategori": "Piano EL. III - GR. II", "no": "13", "nama": "Graciauli Seraphim Simamora", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 77.0, "etude1": 75.5, "etude2": 75.0, "polifon": "", "sonatine": 74.0, "lagu1": 75.0, "lagu2": "", "nilaiAkhir": 75.3, "persentase": "75.3%", "predikat": "B-", "komentar": ""}, {"idx": 47, "kategori": "Piano EL. III - GR. II", "no": "14", "nama": "Rendy Sutanto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 83.0, "etude1": 83.5, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 83.5, "nilaiAkhir": 83.8, "persentase": "83.8%", "predikat": "B+", "komentar": ""}, {"idx": 48, "kategori": "Piano EL. III - GR. II", "no": "15", "nama": "Guinevere Pelia Ong", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 85.0, "etude1": 84.0, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 85.0, "lagu2": 84.0, "nilaiAkhir": 84.4, "persentase": "84.4%", "predikat": "B+", "komentar": ""}, {"idx": 49, "kategori": "Piano EL. III - GR. II", "no": "16", "nama": "Cassandra Mergery Lie", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.5, "etude1": 79.0, "etude2": 80.0, "polifon": "", "sonatine": 79.5, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.28, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 50, "kategori": "Piano EL. III - GR. II", "no": "17", "nama": "Arvani Maldiva Arki", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.5, "etude1": 79.0, "etude2": 79.0, "polifon": "", "sonatine": 77.0, "lagu1": 83.5, "lagu2": "", "nilaiAkhir": 79.8, "persentase": "79.8%", "predikat": "B", "komentar": ""}, {"idx": 51, "kategori": "Piano EL. III - GR. II", "no": "18", "nama": "Harvey Edward Kurniawan", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 81.0, "etude1": 82.5, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 82.0, "lagu2": 84.0, "nilaiAkhir": 82.7, "persentase": "82.7%", "predikat": "B+", "komentar": ""}, {"idx": 52, "kategori": "Piano EL. III - GR. II", "no": "19", "nama": "Nikita Hartono", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 81.0, "etude1": 80.5, "etude2": 80.5, "polifon": "", "sonatine": "", "lagu1": 80.5, "lagu2": 80.0, "nilaiAkhir": 80.5, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 53, "kategori": "Piano EL. III - GR. II", "no": "20", "nama": "Nikola Hartono", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 77.5, "etude1": 83.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 78.0, "lagu2": 80.0, "nilaiAkhir": 79.05, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 54, "kategori": "Piano EL. III - GR. II", "no": "21", "nama": "Timothy Rendo Purba", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 75.0, "etude2": 75.0, "polifon": "", "sonatine": "", "lagu1": "", "lagu2": 75.0, "nilaiAkhir": 75.0, "persentase": "75%", "predikat": "B-", "komentar": ""}, {"idx": 55, "kategori": "Piano EL. III - GR. II", "no": "22", "nama": "Camille Lingkan L. Sangian", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 79.5, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 86.0, "nilaiAkhir": 82.2, "persentase": "82.2%", "predikat": "B+", "komentar": ""}, {"idx": 56, "kategori": "Piano EL. III - GR. II", "no": "23", "nama": "Ailova Sachi Faradisa", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 79.0, "etude2": 78.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": "", "nilaiAkhir": 77.25, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 57, "kategori": "Piano EL. III - GR. II", "no": "24", "nama": "Rowena", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 79.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 58, "kategori": "Piano EL. III - GR. II", "no": "25", "nama": "Julian Ong", "cabang": "G", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.5, "etude1": 77.0, "etude2": 77.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 78.0, "nilaiAkhir": 77.35, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 59, "kategori": "Piano EL. III - GR. II", "no": "26", "nama": "Arraisha Putri Vhisesha", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 82.0, "etude2": 81.0, "polifon": "", "sonatine": "", "lagu1": 83.5, "lagu2": 83.5, "nilaiAkhir": 81.1, "persentase": "81.1%", "predikat": "B+", "komentar": ""}, {"idx": 60, "kategori": "Piano EL. III - GR. II", "no": "27", "nama": "Keiko Gaia Irfanka", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 61, "kategori": "Piano EL. III - GR. II", "no": "28", "nama": "Chelsea Natalie Tan", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 82.0, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 62, "kategori": "Piano EL. III - GR. II", "no": "29", "nama": "Chloe Natalie Tan", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 81.0, "etude2": 79.5, "polifon": "", "sonatine": 88.0, "lagu1": "", "lagu2": 85.0, "nilaiAkhir": 82.97, "persentase": "83%", "predikat": "B+", "komentar": ""}, {"idx": 63, "kategori": "Piano EL. III - GR. II", "no": "30", "nama": "Hugo Reyndra", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.5, "etude1": 81.0, "etude2": 78.0, "polifon": "", "sonatine": 79.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.95, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 64, "kategori": "Piano EL. III - GR. II", "no": "31", "nama": "Ethan Setiaputra", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 76.5, "etude1": 80.5, "etude2": 79.0, "polifon": 80.0, "sonatine": 78.0, "lagu1": "", "lagu2": 81.0, "nilaiAkhir": 78.97, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 65, "kategori": "Piano EL. III - GR. II", "no": "32", "nama": "Florien Jezriel Irawan", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 81.5, "lagu2": 78.0, "nilaiAkhir": 79.7, "persentase": "79.7%", "predikat": "B", "komentar": ""}, {"idx": 66, "kategori": "Piano EL. III - GR. II", "no": "33", "nama": "Benedictus Edward Surya", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 85.0, "etude1": 78.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": "", "lagu2": 77.5, "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 67, "kategori": "Piano EL. III - GR. II", "no": "34", "nama": "Dylan Rose Sulaiman", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 86.0, "etude2": 79.5, "polifon": "", "sonatine": 88.0, "lagu1": "", "lagu2": 89.0, "nilaiAkhir": 85.15, "persentase": "85.2%", "predikat": "B+", "komentar": ""}, {"idx": 68, "kategori": "Piano EL. III - GR. II", "no": "35", "nama": "Reiner Jaden Lynkho", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 84.5, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 81.0, "lagu2": 80.0, "nilaiAkhir": 81.15, "persentase": "81.2%", "predikat": "B+", "komentar": ""}, {"idx": 69, "kategori": "Piano EL. III - GR. II", "no": "36", "nama": "Nicholas Prijatna Witoyo", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 78.0, "etude1": 75.0, "etude2": 80.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 78.6, "persentase": "78.6%", "predikat": "B", "komentar": ""}, {"idx": 70, "kategori": "Piano EL. III - GR. II", "no": "37", "nama": "Daniel Liu Sunjaya", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 81.0, "etude1": 78.5, "etude2": 78.5, "polifon": "", "sonatine": 75.5, "lagu1": 75.0, "lagu2": "", "nilaiAkhir": 77.97, "persentase": "78%", "predikat": "B", "komentar": ""}, {"idx": 71, "kategori": "Piano EL. III - GR. II", "no": "38", "nama": "Keita Parmathastri", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 84.0, "etude1": 82.0, "etude2": 84.0, "polifon": "", "sonatine": "", "lagu1": 86.5, "lagu2": 89.0, "nilaiAkhir": 85.1, "persentase": "85.1%", "predikat": "B+", "komentar": ""}, {"idx": 72, "kategori": "Piano EL. III - GR. II", "no": "39", "nama": "Gabriela Karina Tumanggor", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 81.5, "etude1": 78.0, "etude2": 78.0, "polifon": 80.0, "sonatine": "", "lagu1": 79.0, "lagu2": 80.0, "nilaiAkhir": 79.3, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 73, "kategori": "Piano EL. III - GR. II", "no": "40", "nama": "Brooklyn Olivia Sitompul", "cabang": "S", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 80.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": 82.0, "lagu2": 87.5, "nilaiAkhir": 81.5, "persentase": "81.5%", "predikat": "B+", "komentar": ""}, {"idx": 74, "kategori": "Piano EL. III - GR. II", "no": "41", "nama": "Lidya Iriani Kartikasari Kesaulya", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.0, "etude1": 86.0, "etude2": 87.0, "polifon": "", "sonatine": 83.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 83.5, "persentase": "83.5%", "predikat": "B+", "komentar": ""}, {"idx": 75, "kategori": "Piano EL. III - GR. II", "no": "42", "nama": "Rajna Mahistha", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 76.0, "etude1": 75.0, "etude2": 77.5, "polifon": "", "sonatine": 74.5, "lagu1": 90.0, "lagu2": "", "nilaiAkhir": 77.17, "persentase": "77.2%", "predikat": "B", "komentar": ""}, {"idx": 76, "kategori": "Piano EL. III - GR. II", "no": "43", "nama": "Christopher Luke Polii", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 89.0, "etude2": 77.5, "polifon": "", "sonatine": 81.5, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 81.4, "persentase": "81.4%", "predikat": "B+", "komentar": ""}, {"idx": 77, "kategori": "Piano EL. III - GR. II", "no": "44", "nama": "Keila Candice Budiman", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 92.5, "etude2": 92.5, "polifon": "", "sonatine": 95.0, "lagu1": 95.0, "lagu2": "", "nilaiAkhir": 92.2, "persentase": "92.2%", "predikat": "A", "komentar": ""}, {"idx": 78, "kategori": "Piano EL. III - GR. II", "no": "45", "nama": "Joan Karolyn Natanael", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.5, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": 80.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 79, "kategori": "Piano EL. III - GR. II", "no": "46", "nama": "Moselle Kosasih", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.5, "etude1": 78.5, "etude2": 77.0, "polifon": "", "sonatine": 77.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 78.13, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 80, "kategori": "Piano EL. III - GR. II", "no": "47", "nama": "Putu Anandamaya Paramita", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.0, "etude1": 81.5, "etude2": 81.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 88.0, "nilaiAkhir": 81.27, "persentase": "81.3%", "predikat": "B+", "komentar": ""}, {"idx": 81, "kategori": "Piano EL. III - GR. II", "no": "48", "nama": "Ameera Shahnaz Pearl Nitipradja", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 77.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 77.38, "persentase": "77.4%", "predikat": "B", "komentar": ""}, {"idx": 82, "kategori": "Piano EL. III - GR. II", "no": "49", "nama": "Irena Ruslim", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 83, "kategori": "Piano EL. III - GR. II", "no": "50", "nama": "Theodore Austin Tan", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.0, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 84, "kategori": "Piano EL. III - GR. II", "no": "51", "nama": "Shi Yuqin (Salis )", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 79.0, "etude1": 79.0, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 80.0, "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 85, "kategori": "Piano EL. III - GR. II", "no": "52", "nama": "Chen Jinyi (Alina)", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.5, "etude1": 78.0, "etude2": 80.5, "polifon": "", "sonatine": 81.5, "lagu1": 78.0, "lagu2": "", "nilaiAkhir": 80.84, "persentase": "80.8%", "predikat": "B", "komentar": ""}, {"idx": 86, "kategori": "Piano EL. III - GR. II", "no": "53", "nama": "Harvey Flint Ko", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 78.0, "etude1": 81.0, "etude2": 85.0, "polifon": "", "sonatine": "", "lagu1": 89.0, "lagu2": 90.0, "nilaiAkhir": 84.6, "persentase": "84.6%", "predikat": "B+", "komentar": ""}, {"idx": 87, "kategori": "Piano EL. III - GR. II", "no": "54", "nama": "Aileen Gumanti", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 83.5, "etude1": 80.0, "etude2": 78.0, "polifon": "", "sonatine": 80.0, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 88, "kategori": "Piano EL. III - GR. II", "no": "55", "nama": "Kimberly Zefanya Anderson", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.5, "etude1": 85.0, "etude2": 84.0, "polifon": "", "sonatine": 82.5, "lagu1": 51.5, "lagu2": "", "nilaiAkhir": 89.0, "persentase": "89%", "predikat": "A-", "komentar": ""}, {"idx": 89, "kategori": "Piano EL. III - GR. II", "no": "56", "nama": "James Anthony Hendrata", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 82.0, "etude1": 83.0, "etude2": 79.0, "polifon": "", "sonatine": 79.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 81.7, "persentase": "81.7%", "predikat": "B+", "komentar": ""}, {"idx": 90, "kategori": "Piano EL. III - GR. II", "no": "57", "nama": "Orville Noah Ervin", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 84.0, "etude1": 80.5, "etude2": 82.0, "polifon": "", "sonatine": 80.0, "lagu1": "", "lagu2": 78.0, "nilaiAkhir": 80.9, "persentase": "80.9%", "predikat": "B", "komentar": ""}, {"idx": 91, "kategori": "Piano EL. III - GR. II", "no": "58", "nama": "Joseph Nathan Won", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 76.5, "etude2": 77.0, "polifon": "", "sonatine": "", "lagu1": 77.0, "lagu2": 77.0, "nilaiAkhir": 76.6, "persentase": "76.6%", "predikat": "B", "komentar": ""}, {"idx": 92, "kategori": "Piano EL. III - GR. II", "no": "59", "nama": "Sabrina Iffah Dahayu Ulum", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. I", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.0, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 93, "kategori": "Piano EL. III - GR. II", "no": "60", "nama": "Sarah Kamila Ulum", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": 79.0, "lagu1": 80.0, "lagu2": 79.5, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 94, "kategori": "Piano EL. III - GR. II", "no": "61", "nama": "Liora Natalia", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 86.0, "etude1": 89.0, "etude2": 83.5, "polifon": "", "sonatine": 84.5, "lagu1": 84.5, "lagu2": "", "nilaiAkhir": 85.5, "persentase": "85.5%", "predikat": "B+", "komentar": ""}, {"idx": 95, "kategori": "Piano EL. III - GR. II", "no": "62", "nama": "Nathanael Harianto", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 78.0, "etude1": 80.0, "etude2": 79.0, "polifon": "", "sonatine": 79.0, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.35, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 96, "kategori": "Piano EL. III - GR. II", "no": "63", "nama": "Chloe Clementine Ong", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 79.0, "etude1": 80.5, "etude2": 81.0, "polifon": "", "sonatine": 82.5, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 80.4, "persentase": "80.4%", "predikat": "B", "komentar": ""}, {"idx": 97, "kategori": "Piano EL. III - GR. II", "no": "64", "nama": "Gabriella Jessica Hidayat", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 84.0, "etude1": 84.5, "etude2": 87.0, "polifon": "", "sonatine": "", "lagu1": 88.0, "lagu2": 88.5, "nilaiAkhir": 86.4, "persentase": "86.4%", "predikat": "A-", "komentar": ""}, {"idx": 98, "kategori": "Piano EL. III - GR. II", "no": "65", "nama": "Marc Jonathan Lim", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 82.0, "etude2": 79.5, "polifon": "", "sonatine": 84.5, "lagu1": "", "lagu2": 79.5, "nilaiAkhir": 81.47, "persentase": "81.5%", "predikat": "B+", "komentar": ""}, {"idx": 99, "kategori": "Piano EL. III - GR. II", "no": "66", "nama": "Charlotte Alice Sanusi", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 79.0, "etude1": 79.5, "etude2": 85.5, "polifon": "", "sonatine": "", "lagu1": 79.5, "lagu2": 83.5, "nilaiAkhir": 81.4, "persentase": "81.4%", "predikat": "B+", "komentar": ""}, {"idx": 100, "kategori": "Piano EL. III - GR. II", "no": "67", "nama": "Dewi Fameilia", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.0, "etude1": 80.0, "etude2": 78.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": 78.5, "nilaiAkhir": 78.1, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 101, "kategori": "Piano EL. III - GR. II", "no": "68", "nama": "Hilda Fadillah Maulani.", "cabang": "B", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 75.5, "etude1": 78.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 78.5, "lagu2": 78.5, "nilaiAkhir": 78.1, "persentase": "78.1%", "predikat": "B", "komentar": ""}, {"idx": 102, "kategori": "Piano EL. III - GR. II", "no": "69", "nama": "Jayden Elchannan Timothy", "cabang": "P", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 80.5, "etude1": 79.5, "etude2": 79.5, "polifon": "", "sonatine": "", "lagu1": 80.0, "lagu2": 79.5, "nilaiAkhir": 79.8, "persentase": "79.8%", "predikat": "B", "komentar": ""}, {"idx": 103, "kategori": "Piano EL. III - GR. II", "no": "70", "nama": "Clement Theodore", "cabang": "K", "instrumen": "PIANO", "tingkat": "EL. III", "tanggaNada": 87.0, "etude1": 81.5, "etude2": 81.5, "polifon": "", "sonatine": "", "lagu1": 81.5, "lagu2": 82.0, "nilaiAkhir": 82.7, "persentase": "82.7%", "predikat": "B+", "komentar": ""}, {"idx": 104, "kategori": "Piano EL. III - GR. II", "no": "20", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. II", "tanggaNada": 80.0, "etude1": 79.0, "etude2": 78.5, "polifon": "", "sonatine": 78.5, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 79.0, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 105, "kategori": "Piano GR. III - GR. V", "no": "1", "nama": "Alicia Purnomo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 81.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 82.5, "lagu1": "", "lagu2": 83.5, "nilaiAkhir": 81.2, "persentase": "81.2%", "predikat": "B+", "komentar": ""}, {"idx": 106, "kategori": "Piano GR. III - GR. V", "no": "2", "nama": "Meiyi Eldira", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.5, "etude1": 80.5, "etude2": "", "polifon": 77.5, "sonatine": 84.5, "lagu1": "", "lagu2": 79.5, "nilaiAkhir": 79.9, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 107, "kategori": "Piano GR. III - GR. V", "no": "3", "nama": "Orchylia Giofani", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 76.5, "etude1": 76.5, "etude2": "", "polifon": 76.0, "sonatine": 78.5, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 76.7, "persentase": "76.7%", "predikat": "B", "komentar": ""}, {"idx": 108, "kategori": "Piano GR. III - GR. V", "no": "4", "nama": "Emily Irianto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 79.5, "etude1": 75.0, "etude2": 79.5, "polifon": "", "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.28, "persentase": "79.3%", "predikat": "B", "komentar": ""}, {"idx": 109, "kategori": "Piano GR. III - GR. V", "no": "5", "nama": "Fabian Raphael Lingga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 79.0, "etude1": 78.5, "etude2": "", "polifon": 77.5, "sonatine": 80.0, "lagu1": "", "lagu2": 77.0, "nilaiAkhir": 78.4, "persentase": "78.4%", "predikat": "B", "komentar": ""}, {"idx": 110, "kategori": "Piano GR. III - GR. V", "no": "6", "nama": "Giavanya Tiursaly Adena Sihotang", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 78.5, "etude1": 79.5, "etude2": 77.0, "polifon": 75.0, "sonatine": 77.0, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 77.47, "persentase": "77.5%", "predikat": "B", "komentar": ""}, {"idx": 111, "kategori": "Piano GR. III - GR. V", "no": "7", "nama": "Abigail Briella Kurniawan", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.5, "etude1": 79.5, "etude2": 82.5, "polifon": "", "sonatine": 83.5, "lagu1": 85.0, "lagu2": "", "nilaiAkhir": 81.8, "persentase": "81.8%", "predikat": "B+", "komentar": ""}, {"idx": 112, "kategori": "Piano GR. III - GR. V", "no": "8", "nama": "Rener Louis", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 80.0, "etude1": 79.5, "etude2": 78.5, "polifon": 78.0, "sonatine": 79.0, "lagu1": 78.0, "lagu2": "", "nilaiAkhir": 78.84, "persentase": "78.8%", "predikat": "B", "komentar": ""}, {"idx": 113, "kategori": "Piano GR. III - GR. V", "no": "9", "nama": "Madelyn Halim", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.0, "etude1": 78.5, "etude2": 79.5, "polifon": 72.5, "sonatine": 76.0, "lagu1": 73.0, "lagu2": 76.0, "nilaiAkhir": 76.34, "persentase": "76.3%", "predikat": "B", "komentar": ""}, {"idx": 114, "kategori": "Piano GR. III - GR. V", "no": "10", "nama": "Jonathan Kenzie Lo", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.0, "etude1": 80.0, "etude2": "", "polifon": 80.0, "sonatine": 80.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 115, "kategori": "Piano GR. III - GR. V", "no": "11", "nama": "Jacqueline Alexandra Prasetyo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 81.0, "etude1": 80.0, "etude2": "", "polifon": 78.0, "sonatine": 80.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 80.0, "persentase": "80%", "predikat": "B", "komentar": ""}, {"idx": 116, "kategori": "Piano GR. III - GR. V", "no": "12", "nama": "Gili Shallom Acikalare Lemmuela", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 77.0, "etude1": 79.0, "etude2": "", "polifon": 81.0, "sonatine": 80.5, "lagu1": 81.0, "lagu2": 78.0, "nilaiAkhir": 79.4, "persentase": "79.4%", "predikat": "B", "komentar": ""}, {"idx": 117, "kategori": "Piano GR. III - GR. V", "no": "13", "nama": "Jose Federick Amadeo Lingga", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 78.0, "etude1": 79.0, "etude2": "", "polifon": 79.0, "sonatine": 79.0, "lagu1": 79.0, "lagu2": "", "nilaiAkhir": 78.8, "persentase": "78.8%", "predikat": "B", "komentar": ""}, {"idx": 118, "kategori": "Piano GR. III - GR. V", "no": "14", "nama": "Refan Chandra Sutanto", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 79.0, "etude1": 80.0, "etude2": 81.0, "polifon": "", "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 119, "kategori": "Piano GR. III - GR. V", "no": "15", "nama": "Ivy Varadis Utomo", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.5, "etude1": 79.0, "etude2": "", "polifon": 78.0, "sonatine": 79.5, "lagu1": 82.0, "lagu2": "", "nilaiAkhir": 79.5, "persentase": "79.5%", "predikat": "B", "komentar": ""}, {"idx": 120, "kategori": "Piano GR. III - GR. V", "no": "16", "nama": "Kelly Christina", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.5, "etude1": 78.0, "etude2": "", "polifon": 81.0, "sonatine": 81.5, "lagu1": "", "lagu2": 81.5, "nilaiAkhir": 80.92, "persentase": "80.9%", "predikat": "B", "komentar": ""}, {"idx": 121, "kategori": "Piano GR. III - GR. V", "no": "17", "nama": "Emmeline Grace Setia", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 77.0, "etude1": 79.0, "etude2": "", "polifon": 76.5, "sonatine": 77.0, "lagu1": 77.0, "lagu2": "", "nilaiAkhir": 77.3, "persentase": "77.3%", "predikat": "B", "komentar": ""}, {"idx": 122, "kategori": "Piano GR. III - GR. V", "no": "18", "nama": "Keera Valerie Prasetyo", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 79.0, "etude1": 80.0, "etude2": "", "polifon": 78.0, "sonatine": 78.0, "lagu1": 76.5, "lagu2": "", "nilaiAkhir": 78.4, "persentase": "78.4%", "predikat": "B", "komentar": ""}, {"idx": 123, "kategori": "Piano GR. III - GR. V", "no": "19", "nama": "Kaylee Jaden Lynkho", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.0, "etude1": 78.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": 80.0, "lagu2": "", "nilaiAkhir": 79.2, "persentase": "79.2%", "predikat": "B", "komentar": ""}, {"idx": 124, "kategori": "Piano GR. III - GR. V", "no": "20", "nama": "Kenzie Aditya", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 125, "kategori": "Piano GR. III - GR. V", "no": "21", "nama": "Freya Jovanna Irawan", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 79.0, "etude1": 77.5, "etude2": "", "polifon": 78.0, "sonatine": 77.0, "lagu1": 78.5, "lagu2": "", "nilaiAkhir": 78.0, "persentase": "78%", "predikat": "B", "komentar": ""}, {"idx": 126, "kategori": "Piano GR. III - GR. V", "no": "22", "nama": "Nathanael W", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 76.0, "etude1": 76.0, "etude2": 78.0, "polifon": 78.0, "sonatine": 78.0, "lagu1": 76.0, "lagu2": "", "nilaiAkhir": 76.88, "persentase": "76.9%", "predikat": "B", "komentar": ""}, {"idx": 127, "kategori": "Piano GR. III - GR. V", "no": "23", "nama": "Alexander Lai", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 77.0, "etude1": 76.0, "etude2": 79.5, "polifon": "", "sonatine": 74.5, "lagu1": "", "lagu2": 75.0, "nilaiAkhir": 76.7, "persentase": "76.7%", "predikat": "B", "komentar": ""}, {"idx": 128, "kategori": "Piano GR. III - GR. V", "no": "26", "nama": "Asha Azalia Manasye Santoso", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": 81.5, "etude1": 82.5, "etude2": "", "polifon": 81.5, "sonatine": 82.5, "lagu1": 88.0, "lagu2": 80.0, "nilaiAkhir": 82.4, "persentase": "82.4%", "predikat": "B+", "komentar": ""}, {"idx": 129, "kategori": "Piano GR. III - GR. V", "no": "27", "nama": "Christopher Amadeo", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 77.5, "etude1": 80.0, "etude2": 78.5, "polifon": "", "sonatine": 79.0, "lagu1": "", "lagu2": 82.0, "nilaiAkhir": 79.0, "persentase": "79%", "predikat": "B", "komentar": ""}, {"idx": 130, "kategori": "Piano GR. III - GR. V", "no": "28", "nama": "Rechelle Charisse Lim", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 75.0, "etude1": 78.0, "etude2": 78.0, "polifon": "", "sonatine": 78.0, "lagu1": "", "lagu2": 79.0, "nilaiAkhir": 77.6, "persentase": "77.6%", "predikat": "B", "komentar": ""}, {"idx": 131, "kategori": "Piano GR. III - GR. V", "no": "29", "nama": "Joshua Jordan Panjaitan", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 79.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 80.5, "lagu1": 82.0, "lagu2": "", "nilaiAkhir": 80.1, "persentase": "80.1%", "predikat": "B", "komentar": ""}, {"idx": 132, "kategori": "Piano GR. III - GR. V", "no": "30", "nama": "Gabriella Eunike Sidabalok", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 77.5, "etude1": 78.5, "etude2": "", "polifon": 77.0, "sonatine": 78.0, "lagu1": 81.0, "lagu2": "", "nilaiAkhir": 78.65, "persentase": "78.7%", "predikat": "B", "komentar": ""}, {"idx": 133, "kategori": "Piano GR. III - GR. V", "no": "31", "nama": "Charice Jovani Wong", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 78.0, "etude1": 78.0, "etude2": "", "polifon": 78.0, "sonatine": 79.0, "lagu1": "", "lagu2": 78.0, "nilaiAkhir": 78.2, "persentase": "78.2%", "predikat": "B", "komentar": ""}, {"idx": 134, "kategori": "Piano GR. III - GR. V", "no": "32", "nama": "Sean Immanuel Marthen", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. III", "tanggaNada": 78.0, "etude1": 80.0, "etude2": 80.0, "polifon": "", "sonatine": 80.0, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}, {"idx": 135, "kategori": "Piano GR. III - GR. V", "no": "33", "nama": "Emily Grace Tejasukmana", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. V", "tanggaNada": 80.0, "etude1": 79.0, "etude2": "", "polifon": 80.0, "sonatine": 80.5, "lagu1": "", "lagu2": 80.0, "nilaiAkhir": 79.9, "persentase": "79.9%", "predikat": "B", "komentar": ""}, {"idx": 136, "kategori": "Piano GR. III - GR. V", "no": "34", "nama": "Kenzo Arizona", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. IV", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": "", "persentase": "", "predikat": "Kosong", "komentar": ""}, {"idx": 137, "kategori": "Piano GR. VI ++", "no": "1", "nama": "Muhammad Dwiputra Budiatmojo", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 80.5, "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 80.5, "persentase": "80.5%", "predikat": "B", "komentar": ""}, {"idx": 138, "kategori": "Piano GR. VI ++", "no": "2", "nama": "Anajwa Faina Mustika Wiwadi", "cabang": "B", "instrumen": "PIANO", "tingkat": "PRA PC", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 78.5, "lagu1": 82.5, "lagu2": 82.0, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 139, "kategori": "Piano GR. VI ++", "no": "3", "nama": "Jesslyn Florencia Prawira", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": 84.0, "etude2": "", "polifon": 83.5, "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 83.75, "persentase": "83.8%", "predikat": "B+", "komentar": ""}, {"idx": 140, "kategori": "Piano GR. VI ++", "no": "4", "nama": "Christoford Haydn Nugroho", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 85.0, "lagu1": 86.0, "lagu2": 87.5, "nilaiAkhir": 86.16, "persentase": "86.2%", "predikat": "A-", "komentar": ""}, {"idx": 141, "kategori": "Piano GR. VI ++", "no": "5", "nama": "Michelle Angelina", "cabang": "P", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": 87.0, "etude2": 85.5, "polifon": 88.5, "sonatine": 90.0, "lagu1": 89.5, "lagu2": 86.5, "nilaiAkhir": 87.84, "persentase": "87.8%", "predikat": "A-", "komentar": ""}, {"idx": 142, "kategori": "Piano GR. VI ++", "no": "6", "nama": "Teresa Wynne Deanita", "cabang": "S", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 91.0, "lagu1": 89.5, "lagu2": 89.5, "nilaiAkhir": 90.0, "persentase": "90%", "predikat": "A-", "komentar": ""}, {"idx": 143, "kategori": "Piano GR. VI ++", "no": "7", "nama": "Ella Yohana Zheng", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 87.5, "lagu1": 91.0, "lagu2": 91.5, "nilaiAkhir": 90.0, "persentase": "90%", "predikat": "A-", "komentar": ""}, {"idx": 144, "kategori": "Piano GR. VI ++", "no": "8", "nama": "Delfino Ferrari", "cabang": "G", "instrumen": "PIANO", "tingkat": "PC II", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 93.0, "lagu1": 91.5, "lagu2": 92.0, "nilaiAkhir": 92.16, "persentase": "92.2%", "predikat": "A", "komentar": ""}, {"idx": 145, "kategori": "Piano GR. VI ++", "no": "9", "nama": "Valerie Cathleen H", "cabang": "G", "instrumen": "PIANO", "tingkat": "PC II", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 78.0, "lagu1": 82.0, "lagu2": 81.0, "nilaiAkhir": 80.34, "persentase": "80.3%", "predikat": "B", "komentar": ""}, {"idx": 146, "kategori": "Piano GR. VI ++", "no": "10", "nama": "Alleandra Gracelynne Suryaputri", "cabang": "S", "instrumen": "PIANO", "tingkat": "PRA PC", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 89.0, "lagu1": 88.0, "lagu2": 90.0, "nilaiAkhir": 89.0, "persentase": "89%", "predikat": "A-", "komentar": ""}, {"idx": 147, "kategori": "Piano GR. VI ++", "no": "11", "nama": "Sophie Suhardiman", "cabang": "G", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 81.0, "lagu1": 80.5, "lagu2": 80.5, "nilaiAkhir": 80.66, "persentase": "80.7%", "predikat": "B", "komentar": ""}, {"idx": 148, "kategori": "Piano GR. VI ++", "no": "12", "nama": "Reina Diah Prashanti", "cabang": "P", "instrumen": "PIANO", "tingkat": "ME. III", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": "", "lagu1": 82.0, "lagu2": 80.0, "nilaiAkhir": 81.0, "persentase": "81%", "predikat": "B+", "komentar": ""}, {"idx": 149, "kategori": "Piano GR. VI ++", "no": "13", "nama": "Vanessa Faradina Sukanta", "cabang": "P", "instrumen": "PIANO", "tingkat": "ME. I", "tanggaNada": "", "etude1": 87.5, "etude2": "", "polifon": 82.0, "sonatine": 79.0, "lagu1": "", "lagu2": "", "nilaiAkhir": 84.0, "persentase": "84%", "predikat": "B+", "komentar": ""}, {"idx": 150, "kategori": "Piano GR. VI ++", "no": "14", "nama": "Christopher Adrel Sentana", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 89.0, "lagu1": 92.0, "lagu2": 90.0, "nilaiAkhir": 90.34, "persentase": "90.3%", "predikat": "A-", "komentar": ""}, {"idx": 151, "kategori": "Piano GR. VI ++", "no": "15", "nama": "Joshua Emmanuel Darmagiri", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": "", "etude1": "", "etude2": 82.5, "polifon": 83.5, "sonatine": "", "lagu1": "", "lagu2": "", "nilaiAkhir": 83.0, "persentase": "83%", "predikat": "B+", "komentar": ""}, {"idx": 152, "kategori": "Piano GR. VI ++", "no": "16", "nama": "Dylan Christian Kosim", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 90.5, "lagu1": 90.5, "lagu2": 90.0, "nilaiAkhir": 90.34, "persentase": "90.3%", "predikat": "A-", "komentar": ""}, {"idx": 153, "kategori": "Piano GR. VI ++", "no": "17", "nama": "Russell Moses Lim", "cabang": "K", "instrumen": "PIANO", "tingkat": "PC I", "tanggaNada": "", "etude1": "", "etude2": "", "polifon": "", "sonatine": 86.0, "lagu1": 89.5, "lagu2": 86.0, "nilaiAkhir": 87.16, "persentase": "87.2%", "predikat": "A-", "komentar": ""}, {"idx": 154, "kategori": "Piano GR. VI ++", "no": "18", "nama": "Ethnan Ephraim Santoso", "cabang": "K", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 82.0, "etude1": 83.0, "etude2": "", "polifon": 82.0, "sonatine": 82.0, "lagu1": 84.0, "lagu2": 84.0, "nilaiAkhir": 82.83, "persentase": "82.8%", "predikat": "B+", "komentar": ""}, {"idx": 155, "kategori": "Piano GR. VI ++", "no": "24", "nama": "Rachel Liu Sunjaya", "cabang": "B", "instrumen": "PIANO", "tingkat": "GR. VI", "tanggaNada": 80.0, "etude1": 79.5, "etude2": "", "polifon": 79.5, "sonatine": 79.5, "lagu1": 79.5, "lagu2": "", "nilaiAkhir": 79.6, "persentase": "79.6%", "predikat": "B", "komentar": ""}];
 
     const LABEL_CABANG = {
       ALL: "Semua Cabang",
@@ -404,7 +732,180 @@
       LAINNYA: "Tanpa Kode Cabang"
     };
 
+    const STORAGE_KEY = "ymj_ujian_s2_2026_edits_v1";
+    const ORIGINAL_DATA = JSON.parse(JSON.stringify(DATA_LAPORAN));
+    let editMode = false;
     let selectedCab = "ALL";
+
+    function loadSavedEdits() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        let count = 0;
+        DATA_LAPORAN.forEach((r) => {
+          if (saved[r.idx]) {
+            Object.assign(r, saved[r.idx]);
+            count++;
+          }
+        });
+        if (count > 0) {
+          document.getElementById("editStatus").textContent = `Terdapat ${count} baris data yang sudah diedit (tersimpan di browser).`;
+        }
+      } catch (e) {}
+    }
+
+    function saveEdits() {
+      const edits = {};
+      DATA_LAPORAN.forEach((r, i) => {
+        const orig = ORIGINAL_DATA[i];
+        const fields = ["nama","kategori","cabang","tingkat","instrumen","tanggaNada","etude1","etude2","polifon","sonatine","lagu1","lagu2","nilaiAkhir","persentase","predikat","komentar"];
+        let changed = false;
+        const patch = {};
+        fields.forEach((f) => {
+          if (String(r[f] ?? "") !== String(orig[f] ?? "")) {
+            patch[f] = r[f];
+            changed = true;
+          }
+        });
+        if (changed) edits[r.idx] = patch;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(edits));
+      const cnt = Object.keys(edits).length;
+      document.getElementById("editStatus").textContent = cnt > 0
+        ? `Tersimpan otomatis (${cnt} murid diubah). Ranking ikut diperbarui.`
+        : "Perubahan disimpan otomatis di browser ini.";
+    }
+
+    function calcPredikat(score) {
+      if (score === "" || isNaN(score)) return "Kosong";
+      if (score >= 95) return "A+";
+      if (score >= 91) return "A";
+      if (score >= 86) return "A-";
+      if (score >= 81) return "B+";
+      if (score >= 76) return "B";
+      if (score >= 70) return "B-";
+      if (score >= 65) return "C+";
+      if (score >= 60) return "C";
+      return "C-";
+    }
+
+    function updateScore(idx, field, value) {
+      const r = DATA_LAPORAN.find((x) => x.idx === idx);
+      if (!r) return;
+      if (["nama","kategori","cabang","tingkat","instrumen","komentar"].includes(field)) {
+        r[field] = field === "cabang" ? String(value).trim().toUpperCase() : String(value).trim();
+        if (field === "kategori" || field === "cabang") { initFilters(); }
+      } else {
+        const trimmed = String(value).trim();
+        r[field] = trimmed === "" ? "" : parseFloat(trimmed);
+        // Auto-hitung nilai akhir jika komponen nilai diubah
+        if (field !== "nilaiAkhir") {
+          const scoreFields = ["tanggaNada","etude1","etude2","polifon","sonatine","lagu1","lagu2"];
+          const nums = scoreFields.map((f) => parseFloat(r[f])).filter((n) => !isNaN(n));
+          if (nums.length > 0) {
+            const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+            r.nilaiAkhir = Number(avg.toFixed(2));
+            r.persentase = `${avg.toFixed(1)}%`;
+            r.predikat = calcPredikat(avg);
+          } else {
+            r.nilaiAkhir = "";
+            r.persentase = "";
+            r.predikat = "Kosong";
+          }
+        } else {
+          if (r.nilaiAkhir !== "" && !isNaN(r.nilaiAkhir)) {
+            r.persentase = `${Number(r.nilaiAkhir).toFixed(1)}%`;
+            r.predikat = calcPredikat(Number(r.nilaiAkhir));
+          } else {
+            r.persentase = "";
+            r.predikat = "Kosong";
+          }
+        }
+      }
+      saveEdits();
+      // Update displayed cells for this row without losing input focus
+      const row = document.getElementById(`rekap-row-${idx}`);
+      if (row) {
+        const naCell = row.querySelector(".nilai-akhir-cell");
+        const pCell = row.querySelector(".persen-cell");
+        const prCell = row.querySelector(".pred-cell");
+        if (field !== "nilaiAkhir" && naCell) {
+          const naInput = naCell.querySelector("input");
+          if (naInput) naInput.value = r.nilaiAkhir === "" ? "" : r.nilaiAkhir;
+          else naCell.textContent = fmtNum(r.nilaiAkhir);
+        }
+        if (pCell) pCell.innerHTML = `<strong>${esc(r.persentase || "-")}</strong>`;
+        if (prCell) prCell.innerHTML = `<span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat || "Kosong")}</span>`;
+      }
+      renderRankings();
+      updateSummaryOnly();
+    }
+
+    function updateSummaryOnly() {
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const kat = document.getElementById("kategoriSelect").value;
+      const pred = document.getElementById("predikatSelect").value;
+      const filtered = DATA_LAPORAN.filter((r) => {
+        const okCab = selectedCab === "ALL" || (r.cabang || "LAINNYA") === selectedCab;
+        const okKat = kat === "ALL" || r.kategori === kat;
+        const okQ = !q || r.nama.toLowerCase().includes(q) || r.instrumen.toLowerCase().includes(q) || r.tingkat.toLowerCase().includes(q);
+        let okPred = true;
+        if (pred === "Kosong") okPred = !r.predikat || r.predikat === "Kosong";
+        else if (pred !== "ALL") okPred = (r.predikat || "").startsWith(pred);
+        return okCab && okKat && okQ && okPred;
+      });
+      const validNums = filtered.map((r) => parseFloat(r.nilaiAkhir)).filter((n) => !isNaN(n));
+      document.getElementById("sumTotal").textContent = filtered.length;
+      document.getElementById("sumDinilai").textContent = `${validNums.length} / ${filtered.length}`;
+      if (validNums.length > 0) {
+        const avg = validNums.reduce((a, b) => a + b, 0) / validNums.length;
+        document.getElementById("sumRata").textContent = `${avg.toFixed(2)} (${avg.toFixed(1)}%)`;
+        document.getElementById("sumMinMax").textContent = `${Math.max(...validNums)} / ${Math.min(...validNums)}`;
+      } else {
+        document.getElementById("sumRata").textContent = "-";
+        document.getElementById("sumMinMax").textContent = "-";
+      }
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      const btn = document.getElementById("btnToggleEdit");
+      if (editMode) {
+        btn.classList.add("active");
+        btn.textContent = "✅ Selesai Edit (Tutup Mode Edit)";
+      } else {
+        btn.classList.remove("active");
+        btn.textContent = "✏️ Aktifkan Mode Edit Data & Nilai";
+      }
+      renderReport();
+    }
+
+    function resetEdits() {
+      if (!confirm("Kembalikan semua nilai ke data awal? Semua perubahan Anda akan dihapus.")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      ORIGINAL_DATA.forEach((orig, i) => Object.assign(DATA_LAPORAN[i], JSON.parse(JSON.stringify(orig))));
+      document.getElementById("editStatus").textContent = "Semua data dikembalikan ke awal.";
+      renderReport();
+      renderRankings();
+    }
+
+    function exportCSV() {
+      const headers = ["No","Kategori","Nama Lengkap","Cabang","Instrumen","Tingkat","Tangga Nada","Etude 1","Etude 2","Polifon","Sonatine","Lagu 1","Lagu 2","Nilai Akhir","Persentase","Predikat","Komentar"];
+      const rows = DATA_LAPORAN.map((r) => [
+        r.no, r.kategori, r.nama, r.cabang, r.instrumen, r.tingkat,
+        r.tanggaNada, r.etude1, r.etude2, r.polifon, r.sonatine, r.lagu1, r.lagu2,
+        r.nilaiAkhir, r.persentase, r.predikat, r.komentar
+      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Rekap_Hasil_Ujian_YMJ_S2_2026_Edited.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
     function fmtNum(v) {
       if (v === "" || v === null || v === undefined || isNaN(Number(v))) return "-";
@@ -503,35 +1004,206 @@
         return;
       }
 
+      const numCell = (r, field) => {
+        if (!editMode) return `<td class="tc">${fmtNum(r[field])}</td>`;
+        const val = r[field] === "" || r[field] === null || r[field] === undefined ? "" : r[field];
+        return `<td class="tc"><input class="score-input" type="number" step="0.01" min="0" max="100" value="${val}" onchange="updateScore(${r.idx}, '${field}', this.value)" /></td>`;
+      };
       tbody.innerHTML = filtered
         .map(
-          (r, i) => `<tr>
+          (r, i) => `<tr id="rekap-row-${r.idx}">
             <td class="tc"><strong>${esc(r.no || i + 1)}</strong></td>
-            <td>
-              <strong>${esc(r.nama)}</strong><br />
-              <span style="font-size:10.5px; color:#64748b;">${esc(r.kategori)}</span>
-            </td>
-            <td class="tc"><strong>${esc(r.cabang)}</strong></td>
-            <td><strong>${esc(r.tingkat)}</strong><br /><span style="font-size:10.5px; color:#475569;">${esc(r.instrumen)}</span></td>
-            <td class="tc">${fmtNum(r.tanggaNada)}</td>
-            <td class="tc">${fmtNum(r.etude1)}</td>
-            <td class="tc">${fmtNum(r.etude2)}</td>
-            <td class="tc">${fmtNum(r.polifon)}</td>
-            <td class="tc">${fmtNum(r.sonatine)}</td>
-            <td class="tc">${fmtNum(r.lagu1)}</td>
-            <td class="tc">${fmtNum(r.lagu2)}</td>
-            <td class="nilai-akhir-cell">${fmtNum(r.nilaiAkhir)}</td>
-            <td class="tc"><strong>${esc(r.persentase || "-")}</strong></td>
-            <td class="tc"><span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat || "Kosong")}</span></td>
-            <td style="font-size:11px; color:#334155;">${esc(r.komentar || "-")}</td>
+            <td>${
+              editMode
+                ? `<input class="text-input-edit" type="text" value="${esc(r.nama)}" title="Nama Murid" onchange="updateScore(${r.idx}, 'nama', this.value)" /><input class="text-input-edit" type="text" value="${esc(r.kategori)}" title="Kategori Ujian" onchange="updateScore(${r.idx}, 'kategori', this.value)" />`
+                : `<strong>${esc(r.nama)}</strong><br /><span style="font-size:10.5px; color:#64748b;">${esc(r.kategori)}</span>`
+            }</td>
+            <td class="tc">${
+              editMode
+                ? `<input class="text-input-edit sm" type="text" value="${esc(r.cabang)}" title="Kode Cabang" onchange="updateScore(${r.idx}, 'cabang', this.value)" />`
+                : `<strong>${esc(r.cabang)}</strong>`
+            }</td>
+            <td>${
+              editMode
+                ? `<input class="text-input-edit md" type="text" value="${esc(r.tingkat)}" title="Tingkat / Kelas" onchange="updateScore(${r.idx}, 'tingkat', this.value)" /><input class="text-input-edit md" type="text" value="${esc(r.instrumen)}" title="Instrumen" onchange="updateScore(${r.idx}, 'instrumen', this.value)" />`
+                : `<strong>${esc(r.tingkat)}</strong><br /><span style="font-size:10.5px; color:#475569;">${esc(r.instrumen)}</span>`
+            }</td>
+            ${numCell(r, "tanggaNada")}
+            ${numCell(r, "etude1")}
+            ${numCell(r, "etude2")}
+            ${numCell(r, "polifon")}
+            ${numCell(r, "sonatine")}
+            ${numCell(r, "lagu1")}
+            ${numCell(r, "lagu2")}
+            <td class="nilai-akhir-cell">${
+              editMode
+                ? `<input class="score-input" type="number" step="0.01" min="0" max="100" value="${r.nilaiAkhir === "" ? "" : r.nilaiAkhir}" onchange="updateScore(${r.idx}, 'nilaiAkhir', this.value)" />`
+                : fmtNum(r.nilaiAkhir)
+            }</td>
+            <td class="tc persen-cell"><strong>${esc(r.persentase || "-")}</strong></td>
+            <td class="tc pred-cell"><span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat || "Kosong")}</span></td>
+            <td style="font-size:11px; color:#334155;">${
+              editMode
+                ? `<input class="comment-input" type="text" value="${esc(r.komentar || "")}" onchange="updateScore(${r.idx}, 'komentar', this.value)" />`
+                : esc(r.komentar || "-")
+            }</td>
           </tr>`
         )
         .join("");
     }
 
+
+    function getTopN(tingkat) {
+      const t = String(tingkat || "").toUpperCase().trim();
+      if (t === "EL. III" || t === "GR. I" || t === "GR. II") return 10;
+      if (t === "GR. III" || t === "GR. IV" || t === "GR. V") return 5;
+      if (["GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II", "PC III"].includes(t)) return 1;
+      return 5;
+    }
+
+    function switchView(view) {
+      const rankV = document.getElementById("rankingView");
+      const rekapV = document.getElementById("rekapView");
+      const btnR = document.getElementById("tabBtnRanking");
+      const btnK = document.getElementById("tabBtnRekap");
+      if (view === "ranking") {
+        rankV.classList.remove("hidden");
+        rekapV.classList.add("hidden");
+        btnR.classList.add("active");
+        btnK.classList.remove("active");
+      } else {
+        rankV.classList.add("hidden");
+        rekapV.classList.remove("hidden");
+        btnR.classList.remove("active");
+        btnK.classList.add("active");
+      }
+    }
+
+    function buildRankCard(title, items, defaultTopN) {
+      const sortMode = (document.getElementById("rankSortSelect") || {}).value || "desc";
+      const topMode = (document.getElementById("rankTopSelect") || {}).value || "default";
+      const sorted = items.slice().sort((a, b) => {
+        if (sortMode === "asc") {
+          const diff = parseFloat(a.nilaiAkhir) - parseFloat(b.nilaiAkhir);
+          return diff !== 0 ? diff : a.nama.localeCompare(b.nama);
+        }
+        if (sortMode === "name") return a.nama.localeCompare(b.nama);
+        const diff = parseFloat(b.nilaiAkhir) - parseFloat(a.nilaiAkhir);
+        return diff !== 0 ? diff : a.nama.localeCompare(b.nama);
+      });
+      let limit = defaultTopN;
+      if (topMode === "all") limit = sorted.length;
+      else if (topMode !== "default") limit = parseInt(topMode, 10) || defaultTopN;
+      const shown = sorted.slice(0, limit);
+      const badgeText = topMode === "all" ? `Semua (${sorted.length})` : (limit === 1 && sortMode === "desc" ? "Juara 1" : `${limit} Teratas`);
+      const firstKat = sorted.length > 0 ? sorted[0].kategori : "ALL";
+      const firstTingkat = sorted.length > 0 ? sorted[0].tingkat : "";
+      const rows = shown.map((r, i) => {
+        const rowCls = i === 0 ? "rank-medal-1" : "";
+        const safeNama = esc(r.nama).replace(/'/g, "\\'");
+        const safeKat = esc(r.kategori).replace(/'/g, "\\'");
+        return `<tr class="${rowCls}" title="Klik untuk melihat rincian nilai ${esc(r.nama)} di Rekapitulasi" onclick="openInRekap('${safeNama}', '${safeKat}', ${r.idx})">
+          <td class="tc"><strong>${i + 1}</strong></td>
+          <td><strong>${esc(r.nama)}</strong> <span style="font-size:10px; color:#64748b;">&#8599;</span></td>
+          <td class="tc"><strong>${esc(r.cabang)}</strong></td>
+          <td class="tc"><strong>${fmtNum(r.nilaiAkhir)}</strong></td>
+          <td class="tc"><span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat)}</span></td>
+        </tr>`;
+      }).join("");
+      const safeFirstKat = esc(firstKat).replace(/'/g, "\\'");
+      const safeFirstTingkat = esc(firstTingkat).replace(/'/g, "\\'");
+      return `<div class="rank-card">
+        <div class="rank-card-header">
+          <span>${esc(title)} <small style="font-weight:normal; opacity:0.85;">(${sorted.length} peserta)</small></span>
+          <span class="badge-top">${badgeText}</span>
+        </div>
+        <table class="rank-table">
+          <thead>
+            <tr>
+              <th style="width:42px;">Rank</th>
+              <th style="text-align:left; padding-left:8px;">Nama Lengkap</th>
+              <th style="width:46px;">Cab</th>
+              <th style="width:68px;">Nilai</th>
+              <th style="width:58px;">Predikat</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="rank-link-hint">
+          <button type="button" class="btn-link-rekap" onclick="openGroupInRekap('${safeFirstKat}', '${safeFirstTingkat}')">Lihat semua di Rekapitulasi &rarr;</button>
+        </div>
+      </div>`;
+    }
+
+
+    function openInRekap(nama, kategori, idx) {
+      selectedCab = "ALL";
+      initFilters();
+      document.getElementById("searchBox").value = nama;
+      document.getElementById("kategoriSelect").value = kategori || "ALL";
+      document.getElementById("predikatSelect").value = "ALL";
+      switchView("rekap");
+      renderReport();
+      setTimeout(() => {
+        const row = document.getElementById(`rekap-row-${idx}`);
+        if (row) {
+          row.classList.add("highlight-row");
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => row.classList.remove("highlight-row"), 3000);
+        }
+      }, 60);
+    }
+
+    function openGroupInRekap(kategori, tingkat) {
+      selectedCab = "ALL";
+      initFilters();
+      document.getElementById("searchBox").value = tingkat || "";
+      document.getElementById("kategoriSelect").value = kategori || "ALL";
+      document.getElementById("predikatSelect").value = "ALL";
+      switchView("rekap");
+      renderReport();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRankings() {
+      const pianoGroups = {};
+      const mininGroups = {};
+      const cabFilter = (document.getElementById("rankCabSelect") || {}).value || "ALL";
+      const qRank = ((document.getElementById("rankSearchBox") || {}).value || "").trim().toLowerCase();
+      DATA_LAPORAN.forEach((r) => {
+        const val = parseFloat(r.nilaiAkhir);
+        if (isNaN(val)) return;
+        if (cabFilter !== "ALL" && r.cabang !== cabFilter) return;
+        if (qRank && !(r.nama.toLowerCase().includes(qRank) || r.tingkat.toLowerCase().includes(qRank) || r.instrumen.toLowerCase().includes(qRank))) return;
+        if (String(r.kategori).startsWith("Piano")) {
+          if (!pianoGroups[r.tingkat]) pianoGroups[r.tingkat] = [];
+          pianoGroups[r.tingkat].push(r);
+        } else {
+          const key = `${r.instrumen} — ${r.tingkat}`;
+          if (!mininGroups[key]) mininGroups[key] = { tingkat: r.tingkat, items: [] };
+          mininGroups[key].items.push(r);
+        }
+      });
+
+      const pianoOrder = ["EL. III", "GR. I", "GR. II", "GR. III", "GR. IV", "GR. V", "GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II"];
+      const pianoHtml = pianoOrder
+        .filter((t) => pianoGroups[t] && pianoGroups[t].length > 0)
+        .map((t) => buildRankCard(`PIANO — ${t}`, pianoGroups[t], getTopN(t)))
+        .join("");
+      document.getElementById("pianoRankGrid").innerHTML = pianoHtml;
+
+      const mininHtml = Object.keys(mininGroups)
+        .sort()
+        .map((key) => buildRankCard(key, mininGroups[key].items, getTopN(mininGroups[key].tingkat)))
+        .join("");
+      document.getElementById("mininRankGrid").innerHTML = mininHtml;
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      loadSavedEdits();
       initFilters();
       renderReport();
+      renderRankings();
     });
   </script>
 </body>
