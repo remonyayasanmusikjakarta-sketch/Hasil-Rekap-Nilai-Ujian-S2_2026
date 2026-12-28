@@ -593,6 +593,13 @@
         </div>
         <div class="rank-controls">
           <div class="rc-group">
+            <label for="rankModeSelect">Mode Ranking</label>
+            <select id="rankModeSelect" onchange="renderRankings()">
+              <option value="per_grade" selected>📚 Per Tingkat (Semua Instrumen)</option>
+              <option value="global">🌍 Global (Keseluruhan Grade)</option>
+            </select>
+          </div>
+          <div class="rc-group">
             <label for="rankSortSelect">Urutan Nilai</label>
             <select id="rankSortSelect" onchange="renderRankings()">
               <option value="desc">Tertinggi &rarr; Terendah</option>
@@ -603,7 +610,7 @@
           <div class="rc-group">
             <label for="rankTopSelect">Jumlah Ditampilkan</label>
             <select id="rankTopSelect" onchange="renderRankings()">
-              <option value="default">Sesuai Ketentuan (10 / 5 / 1)</option>
+              <option value="default">Sesuai Ketentuan (EL.III–GR.II: 10 | GR.III–V: 5 | GR.VI++: 1)</option>
               <option value="all">Tampilkan Semua Peserta</option>
               <option value="1">Juara 1 Saja</option>
               <option value="3">Top 3</option>
@@ -628,10 +635,14 @@
             <input type="text" id="rankSearchBox" placeholder="Nama / tingkat / instrumen..." oninput="renderRankings()" />
           </div>
         </div>
-        <div class="rank-section-title">1. Ranking Piano</div>
-        <div class="rank-grid" id="pianoRankGrid"></div>
-        <div class="rank-section-title" style="margin-top:24px;">2. Ranking Minor Instrument (Biola, Cello, Gitar, Vokal)</div>
-        <div class="rank-grid" id="mininRankGrid"></div>
+        <div id="globalRankSection" class="hidden">
+          <div class="rank-section-title">Ranking Global — Keseluruhan Grade &amp; Instrumen</div>
+          <div id="globalRankContainer"></div>
+        </div>
+        <div id="perGradeRankSection">
+          <div class="rank-section-title">Ranking Per Tingkat — Menggabungkan Semua Instrumen</div>
+          <div class="rank-grid" id="perTingkatRankGrid"></div>
+        </div>
       </div>
     </div>
 
@@ -1057,7 +1068,7 @@
       const t = String(tingkat || "").toUpperCase().trim();
       if (t === "EL. III" || t === "GR. I" || t === "GR. II") return 10;
       if (t === "GR. III" || t === "GR. IV" || t === "GR. V") return 5;
-      if (["GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II", "PC III"].includes(t)) return 1;
+      if (t.includes("GR. VI++") || ["GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II", "PC III"].includes(t)) return 1;
       return 5;
     }
 
@@ -1106,6 +1117,7 @@
           <td class="tc"><strong>${i + 1}</strong></td>
           <td><strong>${esc(r.nama)}</strong> <span style="font-size:10px; color:#64748b;">&#8599;</span></td>
           <td class="tc"><strong>${esc(r.cabang)}</strong></td>
+          <td class="tc" style="font-size:11px;">${esc(r.instrumen)}</td>
           <td class="tc"><strong>${fmtNum(r.nilaiAkhir)}</strong></td>
           <td class="tc"><span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat)}</span></td>
         </tr>`;
@@ -1122,9 +1134,10 @@
             <tr>
               <th style="width:42px;">Rank</th>
               <th style="text-align:left; padding-left:8px;">Nama Lengkap</th>
-              <th style="width:46px;">Cab</th>
-              <th style="width:68px;">Nilai</th>
-              <th style="width:58px;">Predikat</th>
+              <th style="width:42px;">Cab</th>
+              <th style="width:72px;">Instrumen</th>
+              <th style="width:64px;">Nilai</th>
+              <th style="width:56px;">Predikat</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -1166,37 +1179,102 @@
     }
 
     function renderRankings() {
-      const pianoGroups = {};
-      const mininGroups = {};
+      const mode = (document.getElementById("rankModeSelect") || {}).value || "per_grade";
+      const sortMode = (document.getElementById("rankSortSelect") || {}).value || "desc";
+      const topMode = (document.getElementById("rankTopSelect") || {}).value || "default";
       const cabFilter = (document.getElementById("rankCabSelect") || {}).value || "ALL";
       const qRank = ((document.getElementById("rankSearchBox") || {}).value || "").trim().toLowerCase();
-      DATA_LAPORAN.forEach((r) => {
+
+      const globalSec = document.getElementById("globalRankSection");
+      const perGradeSec = document.getElementById("perGradeRankSection");
+
+      const validItems = DATA_LAPORAN.filter((r) => {
         const val = parseFloat(r.nilaiAkhir);
-        if (isNaN(val)) return;
-        if (cabFilter !== "ALL" && r.cabang !== cabFilter) return;
-        if (qRank && !(r.nama.toLowerCase().includes(qRank) || r.tingkat.toLowerCase().includes(qRank) || r.instrumen.toLowerCase().includes(qRank))) return;
-        if (String(r.kategori).startsWith("Piano")) {
-          if (!pianoGroups[r.tingkat]) pianoGroups[r.tingkat] = [];
-          pianoGroups[r.tingkat].push(r);
-        } else {
-          const key = `${r.instrumen} — ${r.tingkat}`;
-          if (!mininGroups[key]) mininGroups[key] = { tingkat: r.tingkat, items: [] };
-          mininGroups[key].items.push(r);
-        }
+        if (isNaN(val)) return false;
+        if (cabFilter !== "ALL" && r.cabang !== cabFilter) return false;
+        if (qRank && !(r.nama.toLowerCase().includes(qRank) || r.tingkat.toLowerCase().includes(qRank) || r.instrumen.toLowerCase().includes(qRank))) return false;
+        return true;
       });
 
-      const pianoOrder = ["EL. III", "GR. I", "GR. II", "GR. III", "GR. IV", "GR. V", "GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II"];
-      const pianoHtml = pianoOrder
-        .filter((t) => pianoGroups[t] && pianoGroups[t].length > 0)
-        .map((t) => buildRankCard(`PIANO — ${t}`, pianoGroups[t], getTopN(t)))
-        .join("");
-      document.getElementById("pianoRankGrid").innerHTML = pianoHtml;
+      if (mode === "global") {
+        globalSec.classList.remove("hidden");
+        perGradeSec.classList.add("hidden");
 
-      const mininHtml = Object.keys(mininGroups)
-        .sort()
-        .map((key) => buildRankCard(key, mininGroups[key].items, getTopN(mininGroups[key].tingkat)))
+        const sorted = validItems.slice().sort((a, b) => {
+          if (sortMode === "asc") {
+            const diff = parseFloat(a.nilaiAkhir) - parseFloat(b.nilaiAkhir);
+            return diff !== 0 ? diff : a.nama.localeCompare(b.nama);
+          }
+          if (sortMode === "name") return a.nama.localeCompare(b.nama);
+          const diff = parseFloat(b.nilaiAkhir) - parseFloat(a.nilaiAkhir);
+          return diff !== 0 ? diff : a.nama.localeCompare(b.nama);
+        });
+
+        let limit = 10;
+        if (topMode === "all") limit = sorted.length;
+        else if (topMode === "default") limit = 10;
+        else limit = parseInt(topMode, 10) || 10;
+
+        const shown = sorted.slice(0, limit);
+        const badgeText = topMode === "all" ? `Semua (${sorted.length})` : (limit === 1 && sortMode === "desc" ? "Juara 1 Global" : `Top ${limit} Global`);
+        const rows = shown.map((r, i) => {
+          const rowCls = i === 0 && sortMode === "desc" ? "rank-medal-1" : "";
+          const safeNama = esc(r.nama).replace(/'/g, "\\'");
+          const safeKat = esc(r.kategori).replace(/'/g, "\\'");
+          return `<tr class="${rowCls}" title="Klik untuk melihat rincian ${esc(r.nama)} di Rekapitulasi" onclick="openInRekap('${safeNama}', '${safeKat}', ${r.idx})">
+            <td class="tc"><strong>${i + 1}</strong></td>
+            <td><strong>${esc(r.nama)}</strong> <span style="font-size:10px; color:#64748b;">&#8599;</span></td>
+            <td class="tc"><strong>${esc(r.cabang)}</strong></td>
+            <td class="tc">${esc(r.instrumen)}</td>
+            <td class="tc"><strong>${esc(r.tingkat)}</strong></td>
+            <td class="tc"><strong>${fmtNum(r.nilaiAkhir)}</strong></td>
+            <td class="tc"><span class="pred-badge ${predClass(r.predikat)}">${esc(r.predikat)}</span></td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("globalRankContainer").innerHTML = `<div class="rank-card">
+          <div class="rank-card-header">
+            <span>Ranking Global — Semua Grade &amp; Instrumen <small style="font-weight:normal; opacity:0.85;">(${sorted.length} peserta dinilai)</small></span>
+            <span class="badge-top">${badgeText}</span>
+          </div>
+          <table class="rank-table">
+            <thead>
+              <tr>
+                <th style="width:52px;">Rank</th>
+                <th style="text-align:left; padding-left:8px;">Nama Lengkap</th>
+                <th style="width:52px;">Cab</th>
+                <th style="width:92px;">Instrumen</th>
+                <th style="width:92px;">Grade / Tingkat</th>
+                <th style="width:76px;">Nilai Akhir</th>
+                <th style="width:68px;">Predikat</th>
+              </tr>
+            </thead>
+            <tbody>${rows || '<tr><td colspan="7" class="tc" style="padding:14px;color:#64748b;">Tidak ada peserta yang sesuai filter.</td></tr>'}</tbody>
+          </table>
+        </div>`;
+        return;
+      }
+
+      globalSec.classList.add("hidden");
+      perGradeSec.classList.remove("hidden");
+
+      const GR_VI_PLUS = ["GR. VI", "PRA PC", "ME. I", "ME. III", "PC I", "PC II", "PC III"];
+      const GROUP_LABEL_VI_PLUS = "GR. VI++ (GR. VI – PC III)";
+      const tingkatGroups = {};
+      validItems.forEach((r) => {
+        const rawT = String(r.tingkat || "LAINNYA").trim().toUpperCase();
+        const t = GR_VI_PLUS.includes(rawT) ? GROUP_LABEL_VI_PLUS : rawT;
+        if (!tingkatGroups[t]) tingkatGroups[t] = [];
+        tingkatGroups[t].push(r);
+      });
+
+      const tingkatOrder = ["MI 012", "MI 022", "EL. III", "GR. I", "GR. II", "GR. III", "GR. IV", "GR. V", GROUP_LABEL_VI_PLUS];
+      const allKeys = Array.from(new Set([...tingkatOrder, ...Object.keys(tingkatGroups)]));
+      const tingkatHtml = allKeys
+        .filter((t) => tingkatGroups[t] && tingkatGroups[t].length > 0)
+        .map((t) => buildRankCard(t === GROUP_LABEL_VI_PLUS ? t : `TINGKAT ${t}`, tingkatGroups[t], getTopN(t)))
         .join("");
-      document.getElementById("mininRankGrid").innerHTML = mininHtml;
+      document.getElementById("perTingkatRankGrid").innerHTML = tingkatHtml || '<p style="color:#64748b; padding:12px;">Tidak ada data yang sesuai filter.</p>';
     }
 
     window.addEventListener("DOMContentLoaded", () => {
